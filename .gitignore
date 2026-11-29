@@ -1,0 +1,28 @@
+# Credentials and secrets
+credentials.json
+token.json
+token*.json
+.env
+.env.*
+!.env.example
+
+# Private data
+contacts.json
+*.db
+*.sqlite
+*.sqlite3
+*.xlsx
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Development files
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
