@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MailMind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────
+   MAILMIND — Plus Jakarta Sans
+   Minimal light UI. No gradients, no shadows,
+   no noise. Every element earns its place.
+   Accent: warm ink #1A1A1A + coral #D04A2B
+───────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F9F8F6;
+  --surface:#FFFFFF;
+  --border:#E4E2DC;
+  --border2:#CCCAB8;
+  --ink:#1A1A1A;
+  --ink2:#4A4845;
+  --ink3:#8A8780;
+  --ink4:#B8B6AF;
+  --accent:#C8442A;
+  --accent-bg:#FBF0ED;
+  --green:#2E7D52;
+  --green-bg:#EEF6F1;
+  --blue:#1D5FA8;
+  --blue-bg:#EEF4FB;
+  --amber:#A06820;
+  --amber-bg:#FBF5EB;
+}
+html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+::selection{background:#EBCFC8;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+a{color:inherit;text-decoration:none;}
+button,input,textarea,select{font-family:inherit;font-size:14px;}
+
+/* ── SHELL ─────────────────────────────────── */
+.shell{display:grid;grid-template-columns:200px 1fr;grid-template-rows:56px 1fr;height:100vh;overflow:hidden;}
+
+/* ── TOPBAR ────────────────────────────────── */
+.top{
+  grid-column:1/-1;
+  display:flex;align-items:center;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:0 24px 0 0;
+  position:sticky;top:0;z-index:40;
+}
+.top-brand{
+  width:200px;flex-shrink:0;
+  display:flex;align-items:center;gap:8px;
+  padding:0 20px;
+  border-right:1px solid var(--border);
+  height:100%;
+}
+.top-brand img{height:22px;width:22px;object-fit:contain;}
+.brand-name{font-size:15px;font-weight:700;letter-spacing:-.3px;color:var(--ink);}
+.brand-dot{color:var(--accent);}
+.top-center{flex:1;padding:0 20px;}
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  max-width:380px;background:var(--bg);
+  border:1px solid var(--border);border-radius:8px;
+  padding:8px 12px;transition:border-color .15s;
+}
+.search-box:focus-within{border-color:var(--border2);}
+.search-box input{background:none;border:none;outline:none;color:var(--ink);width:100%;font-size:13px;}
+.search-box input::placeholder{color:var(--ink4);}
+.search-ico{color:var(--ink4);font-size:14px;flex-shrink:0;}
+.top-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.top-user{display:flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--border);border-radius:8px;cursor:default;}
+.top-ava{width:26px;height:26px;border-radius:6px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;}
+.top-ava img{width:100%;height:100%;border-radius:6px;object-fit:cover;}
+.top-uname{font-size:13px;font-weight:600;color:var(--ink);}
+.top-uorg{font-size:11px;color:var(--ink3);}
+.new-email-btn{
+  display:flex;align-items:center;gap:6px;
+  background:var(--accent);color:#fff;border:none;
+  border-radius:8px;padding:8px 16px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  transition:background .15s;white-space:nowrap;
+}
+.new-email-btn:hover{background:#B03A22;}
+
+/* ── SIDEBAR ───────────────────────────────── */
+.side{
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  padding:12px 0 20px;
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  height:calc(100vh - 56px);
+}
+.side-org{padding:0 16px 12px;border-bottom:1px solid var(--border);margin-bottom:6px;}
+.side-org-name{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.side-org-sub{font-size:11px;color:var(--ink3);margin-top:1px;}
+.nav-group{margin-bottom:2px;}
+.nav-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink4);padding:10px 16px 3px;}
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 16px;font-size:13px;font-weight:500;
+  color:var(--ink2);cursor:pointer;
+  border-radius:0;transition:all .12s;
+  border-left:2px solid transparent;
+}
+.nav-item:hover{color:var(--ink);background:var(--bg);}
+.nav-item.active{color:var(--accent);background:var(--accent-bg);border-left-color:var(--accent);font-weight:600;}
+.nav-ico{width:16px;text-align:center;font-size:14px;flex-shrink:0;}
+.nav-badge{margin-left:auto;background:var(--accent);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;display:none;}
+.side-sep{height:1px;background:var(--border);margin:8px 16px;}
+.side-bottom{margin-top:auto;padding:12px 16px 0;}
+.plan-card{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.plan-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.plan-name{font-size:12px;font-weight:700;color:var(--ink);}
+.plan-seats{font-size:11px;color:var(--ink3);}
+.plan-bar{height:3px;background:var(--border);border-radius:2px;margin-bottom:4px;}
+.plan-fill{height:3px;border-radius:2px;background:var(--green);transition:width .5s;}
+.plan-exp{font-size:10.5px;color:var(--ink3);}
+.sign-out{display:block;text-align:center;padding:8px;margin-top:8px;font-size:12px;color:var(--ink3);border-radius:6px;transition:all .15s;cursor:pointer;}
+.sign-out:hover{background:var(--bg);color:var(--ink);}
+
+/* ── MAIN ──────────────────────────────────── */
+.main{overflow-y:auto;background:var(--bg);}
+.view{display:none;}
+.view.active{display:flex;flex-direction:column;min-height:calc(100vh - 56px);}
+.page{padding:28px 32px;flex:1;}
+
+/* ── DASHBOARD ─────────────────────────────── */
+.dash-hello{margin-bottom:28px;}
+.dash-hello-name{font-size:22px;font-weight:700;letter-spacing:-.4px;color:var(--ink);margin-bottom:4px;}
+.dash-hello-sub{font-size:13.5px;color:var(--ink3);}
+.status-row{display:flex;gap:10px;margin-bottom:28px;}
+.stat{
+  flex:1;background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:18px 20px;cursor:pointer;
+  transition:border-color .15s;
+}
+.stat:hover{border-color:var(--border2);}
+.stat-val{font-size:28px;font-weight:700;letter-spacing:-.5px;color:var(--ink);line-height:1;margin-bottom:5px;}
+.stat-label{font-size:12px;color:var(--ink3);font-weight:500;}
+.stat-tag{display:inline-block;margin-top:6px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;}
+.tag-a{background:var(--accent-bg);color:var(--accent);}
+.tag-g{background:var(--green-bg);color:var(--green);}
+.tag-b{background:var(--blue-bg);color:var(--blue);}
+.tag-y{background:var(--amber-bg);color:var(--amber);}
+
+/* ── COMPOSE CARD ──────────────────────────── */
+.compose-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;}
+.compose-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--accent);margin-bottom:10px;}
+.compose-input-row{display:flex;gap:10px;align-items:flex-end;}
+.compose-ta{
+  flex:1;background:var(--bg);border:1px solid var(--border);
+  border-radius:8px;padding:12px 14px;font-size:14.5px;
+  color:var(--ink);resize:none;min-height:50px;outline:none;
+  line-height:1.5;transition:border-color .15s;
+}
+.compose-ta:focus{border-color:var(--border2);}
+.compose-ta::placeholder{color:var(--ink4);}
+.compose-send{
+  width:40px;height:40px;border-radius:8px;
+  background:var(--accent);color:#fff;border:none;
+  font-size:18px;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;
+  flex-shrink:0;transition:background .15s;
+}
+.compose-send:hover{background:#B03A22;}
+.tone-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.tone-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--ink3);align-self:center;margin-right:2px;}
+.chip{padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);font-size:12px;color:var(--ink2);cursor:pointer;transition:all .12s;font-weight:500;}
+.chip:hover{border-color:var(--border2);color:var(--ink);}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600;}
+.quick-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.qchip{padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);font-size:12px;color:var(--ink3);cursor:pointer;transition:all .12s;}
+.qchip:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-bg);}
+
+/* ── RESULT SPLIT ──────────────────────────── */
+.result-split{display:grid;grid-template-columns:240px 1fr;gap:14px;margin-top:16px;}
+.ctx-stack{display:flex;flex-direction:column;gap:10px;}
+
+/* ── SURFACE CARD ──────────────────────────── */
+.scard{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.scard-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);}
+.scard-title{font-size:12.5px;font-weight:700;color:var(--ink);}
+.scard-meta{font-size:11px;color:var(--ink3);}
+.scard-action{font-size:12px;color:var(--accent);font-weight:600;cursor:pointer;background:none;border:none;padding:0;transition:opacity .15s;}
+.scard-action:hover{opacity:.7;}
+
+/* ── EMAIL LIST (history) ──────────────────── */
+.elist{max-height:320px;overflow-y:auto;}
+.eitem{display:flex;align-items:flex-start;gap:9px;padding:10px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s;}
+.eitem:last-child{border:none;}
+.eitem:hover{background:var(--bg);}
+.eava{width:28px;height:28px;border-radius:6px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:var(--ink2);flex-shrink:0;}
+.ename{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.esubj{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;}
+.eprev{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;}
+
+/* ── DETAIL CELLS ──────────────────────────── */
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.dcell{background:var(--surface);padding:10px 14px;}
+.dlbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);margin-bottom:3px;}
+.dval{font-size:12.5px;font-weight:600;color:var(--ink);}
+.intent-pill{display:inline-block;background:var(--accent-bg);color:var(--accent);border-radius:5px;padding:2px 8px;font-size:11.5px;font-weight:700;}
+
+/* ── DRAFT CARD ────────────────────────────── */
+.draft-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;}
+.draft-meta{padding:14px 18px;border-bottom:1px solid var(--border);background:var(--bg);}
+.draft-meta-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.draft-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--ink3);}
+.draft-btns{display:flex;gap:6px;}
+.dbtn{padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-size:11.5px;font-weight:600;color:var(--ink2);cursor:pointer;transition:all .12s;}
+.dbtn:hover{border-color:var(--border2);color:var(--ink);}
+.dfield{display:flex;gap:8px;margin-bottom:6px;align-items:baseline;}
+.dfield:last-child{margin:0;}
+.dflbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);min-width:44px;}
+.dfval{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;}
+.dfval-to{font-size:13px;color:var(--ink2);}
+.dfval-to span{display:inline-block;background:var(--accent-bg);border-radius:5px;padding:2px 9px;font-size:12px;color:var(--accent);font-weight:600;}
+.draft-body-view{padding:18px;font-size:13.5px;line-height:1.75;color:var(--ink2);white-space:pre-wrap;flex:1;min-height:160px;}
+.draft-body-edit{padding:14px 18px;}
+.dei{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:8px 11px;font-size:13px;color:var(--ink);outline:none;margin-bottom:8px;transition:border-color .15s;}
+.dei:focus{border-color:var(--border2);}
+.deta{width:100%;min-height:140px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:9px 11px;font-size:13px;color:var(--ink);outline:none;resize:vertical;font-family:inherit;line-height:1.65;transition:border-color .15s;}
+.deta:focus{border-color:var(--border2);}
+.tool-strip{display:flex;flex-wrap:wrap;gap:5px;padding:10px 18px;border-top:1px solid var(--border);background:var(--bg);}
+.tool{padding:5px 11px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-size:11.5px;font-weight:600;color:var(--ink2);cursor:pointer;transition:all .12s;}
+.tool:hover{border-color:var(--border2);color:var(--ink);}
+.refine-bar{padding:12px 18px;border-top:1px solid var(--border);}
+.refine-inner{display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 8px 7px 14px;transition:border-color .15s;}
+.refine-inner:focus-within{border-color:var(--border2);}
+.ref-inp{flex:1;background:none;border:none;outline:none;font-size:13px;color:var(--ink);}
+.ref-inp::placeholder{color:var(--ink4);}
+.ref-go{background:var(--ink);color:#fff;border:none;border-radius:6px;padding:5px 13px;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s;}
+.ref-go:hover{background:var(--accent);}
+.refine-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+.send-bar{display:flex;gap:8px;padding:14px 18px;border-top:1px solid var(--border);}
+.sbtn-p{flex:1;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;}
+.sbtn-p:hover{background:var(--accent);}
+.sbtn-s{flex:1;background:var(--surface);color:var(--ink2);border:1px solid var(--border);border-radius:8px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;}
+.sbtn-s:hover{border-color:var(--border2);color:var(--ink);}
+
+/* ── SUGGESTIONS ───────────────────────────── */
+.sug-item{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--ink2);}
+.sug-item:last-child{border:none;}
+.sug-dot{color:var(--accent);flex-shrink:0;margin-top:2px;}
+
+/* ── INBOX ─────────────────────────────────── */
+.inbox-header{margin-bottom:20px;}
+.inbox-title{font-size:18px;font-weight:700;letter-spacing:-.3px;color:var(--ink);margin-bottom:6px;}
+.inbox-sub{font-size:13px;color:var(--ink3);}
+.inbox-stats{display:flex;gap:8px;margin-bottom:20px;}
+.istat{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;cursor:pointer;transition:border-color .15s;}
+.istat:hover{border-color:var(--border2);}
+.istat-val{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.3px;}
+.istat-lbl{font-size:11px;color:var(--ink3);margin-top:2px;}
+.itabs-row{display:flex;border-bottom:1px solid var(--border);margin-bottom:0;background:var(--surface);border-radius:10px 10px 0 0;border:1px solid var(--border);}
+.itab{padding:10px 16px;font-size:13px;font-weight:500;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap;}
+.itab:hover{color:var(--ink);}
+.itab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700;}
+.inbox-list{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;}
+.irow{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s;}
+.irow:last-child{border:none;}
+.irow:hover{background:var(--bg);}
+.iava{width:36px;height:36px;border-radius:8px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--ink2);flex-shrink:0;}
+.ibody{flex:1;min-width:0;}
+.iname{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:3px;display:flex;align-items:center;gap:7px;}
+.isubj{font-size:13px;color:var(--ink2);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.iprev{font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.iside{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.itime{font-size:11px;color:var(--ink3);}
+.irply{background:var(--accent-bg);color:var(--accent);border:none;border-radius:6px;padding:4px 11px;font-size:11.5px;font-weight:600;cursor:pointer;transition:all .12s;}
+.irply:hover{background:var(--accent);color:#fff;}
+.udot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+.pill{font-size:10px;font-weight:700;border-radius:4px;padding:2px 6px;}
+.pil-a{background:var(--accent-bg);color:var(--accent);}
+.pil-g{background:var(--green-bg);color:var(--green);}
+.pil-b{background:var(--blue-bg);color:var(--blue);}
+.pil-y{background:var(--amber-bg);color:var(--amber);}
+.empty-state{padding:48px;text-align:center;}
+.empty-ico{font-size:28px;opacity:.2;margin-bottom:10px;}
+.empty-t{font-size:13.5px;font-weight:600;color:var(--ink2);margin-bottom:3px;}
+.empty-s{font-size:12.5px;color:var(--ink3);}
+
+/* ── BULK EMAIL ────────────────────────────── */
+.bulk-title{font-size:18px;font-weight:700;letter-spacing:-.3px;margin-bottom:6px;}
+.bulk-sub{font-size:13px;color:var(--ink3);margin-bottom:24px;}
+.upload-zone{
+  border:2px dashed var(--border2);border-radius:12px;
+  padding:40px;text-align:center;cursor:pointer;
+  background:var(--surface);transition:all .2s;
+}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--accent);background:var(--accent-bg);}
+.upload-zone input{display:none;}
+.upload-ico{font-size:32px;opacity:.3;margin-bottom:10px;}
+.upload-t{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.upload-s{font-size:12.5px;color:var(--ink3);line-height:1.6;}
+.bulk-preview{margin-top:20px;}
+.bulk-top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.bulk-count{font-size:13.5px;font-weight:700;color:var(--ink);}
+.lead-tbl{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.lead-tbl th{padding:9px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);border-bottom:1px solid var(--border);background:var(--bg);}
+.lead-tbl td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:middle;}
+.lead-tbl tr:last-child td{border:none;}
+.lead-tbl tr:hover td{background:var(--bg);}
+.bulk-settings{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-top:14px;}
+.bulk-settings-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px;}
+.fgroup{display:flex;flex-direction:column;gap:5px;}
+.fgroup.grow{flex:1;}
+.flabel{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);}
+.finput{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--ink);font-size:13.5px;outline:none;transition:border-color .15s;}
+.finput:focus{border-color:var(--border2);}
+.fselect{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--ink);font-size:13px;outline:none;cursor:pointer;min-width:160px;}
+.bulk-warn{display:flex;align-items:flex-start;gap:9px;background:var(--amber-bg);border:1px solid var(--amber-bg);border-radius:8px;padding:11px 13px;margin-bottom:14px;font-size:12.5px;color:var(--amber);line-height:1.55;}
+.bulk-run-btn{display:flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border:none;border-radius:8px;padding:11px 22px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;}
+.bulk-run-btn:hover{background:var(--accent);}
+.bulk-run-btn:disabled{opacity:.4;cursor:default;}
+.prog-wrap{margin-top:14px;}
+.prog-top{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:5px;}
+.prog-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease;}
+.bulk-summary{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-top:14px;}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+.sum-cell{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;}
+.sum-val{font-size:24px;font-weight:700;letter-spacing:-.4px;margin-bottom:3px;}
+.sum-lbl{font-size:11px;color:var(--ink3);}
+.status-sent{color:var(--green);font-weight:600;}
+.status-drafted{color:var(--blue);font-weight:600;}
+.status-failed{color:var(--accent);font-weight:600;}
+.status-skipped{color:var(--ink3);}
+
+/* ── SCHEDULED ─────────────────────────────── */
+.sched-title{font-size:18px;font-weight:700;letter-spacing:-.3px;margin-bottom:6px;}
+.sched-sub{font-size:13px;color:var(--ink3);margin-bottom:24px;}
+.data-tbl{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.data-tbl th{padding:10px 16px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);border-bottom:1px solid var(--border);background:var(--bg);}
+.data-tbl td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:middle;}
+.data-tbl tr:last-child td{border:none;}
+.data-tbl tr:hover td{background:var(--bg);}
+
+/* ── TEMPLATES ─────────────────────────────── */
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+.tpl-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:border-color .15s;}
+.tpl-card:hover{border-color:var(--border2);}
+.tpl-name{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.tpl-cat{font-size:11.5px;color:var(--ink3);}
+.tpl-uses{font-size:11px;color:var(--ink3);margin-top:8px;}
+
+/* ── SETTINGS ──────────────────────────────── */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.settings-title{font-size:18px;font-weight:700;letter-spacing:-.3px;margin-bottom:20px;}
+
+/* ── MODAL ─────────────────────────────────── */
+.modal-bg{position:fixed;inset:0;background:rgba(26,26,26,.35);display:flex;align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(3px);}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;width:460px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.12);}
+.modal-wide{width:620px;}
+.mhd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border);}
+.mtitle{font-size:15px;font-weight:700;color:var(--ink);}
+.mclose{background:none;border:none;font-size:20px;color:var(--ink3);cursor:pointer;line-height:1;}
+.mbody{padding:18px 20px;}
+.mfoot{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--border);}
+.thr-choice{display:flex;gap:8px;margin-bottom:14px;}
+.thr-opt{flex:1;cursor:pointer;}
+.thr-opt input{display:none;}
+.thr-box{display:flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;transition:all .15s;}
+.thr-opt:hover .thr-box{border-color:var(--border2);}
+.thr-opt input:checked~.thr-box{border-color:var(--accent);background:var(--accent-bg);}
+.thr-ico{font-size:16px;}
+.thr-t{font-size:12.5px;font-weight:700;}
+.thr-d{font-size:11px;color:var(--ink3);}
+.sched-row{display:flex;gap:10px;}
+.sched-row>div{flex:1;}
+.prev-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:11px 13px;margin-bottom:14px;font-size:13px;}
+.prev-row{display:flex;gap:7px;margin-bottom:3px;}
+.prev-row:last-child{margin:0;}
+.prev-k{color:var(--ink3);font-weight:700;min-width:48px;}
+.btn-cancel{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:9px 18px;color:var(--ink2);cursor:pointer;font-size:13px;transition:all .15s;}
+.btn-cancel:hover{border-color:var(--border2);}
+.btn-ok{background:var(--ink);border:none;border-radius:7px;padding:9px 22px;color:#fff;cursor:pointer;font-size:13px;font-weight:600;transition:background .15s;}
+.btn-ok:hover{background:var(--accent);}
+.ambig-btn{display:flex;align-items:center;gap:10px;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:11px 14px;cursor:pointer;margin-bottom:8px;transition:all .15s;text-align:left;}
+.ambig-btn:hover{border-color:var(--accent);background:var(--accent-bg);}
+.amb-ava{width:32px;height:32px;border-radius:7px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;}
+.amb-name{font-weight:700;font-size:13px;color:var(--ink);}
+.amb-email{font-size:11.5px;color:var(--ink3);}
+.amb-arr{margin-left:auto;color:var(--accent);}
+
+/* ── CONV TIMELINE ─────────────────────────── */
+.tl-msg{display:flex;gap:8px;margin-bottom:12px;}
+.tl-msg.me{flex-direction:row-reverse;}
+.tl-ava{width:28px;height:28px;border-radius:7px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;}
+.tl-bub{max-width:72%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 13px;}
+.tl-msg.me .tl-bub{background:var(--accent-bg);border-color:var(--accent-bg);}
+.tl-from{font-size:10px;font-weight:700;color:var(--ink3);margin-bottom:3px;}
+.tl-subj{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px;}
+.tl-txt{font-size:12.5px;color:var(--ink2);line-height:1.6;white-space:pre-wrap;}
+
+/* ── BANNER ────────────────────────────────── */
+.banner{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-radius:8px;margin-bottom:20px;font-size:13px;font-weight:500;}
+.b-err{background:var(--accent-bg);border:1px solid #EBCFC8;color:var(--accent);}
+.bx{background:none;border:none;cursor:pointer;font-size:16px;color:inherit;opacity:.5;}
+
+/* ── TOAST ─────────────────────────────────── */
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:200;display:flex;flex-direction:column;gap:7px;}
+.toast{display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:8px;font-size:13px;font-weight:500;background:var(--surface);border:1px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,.08);max-width:340px;animation:fup .2s ease;}
+.toast.ok{border-color:#B8D8C5;background:var(--green-bg);color:var(--green);}
+.toast.err{border-color:#EBCFC8;background:var(--accent-bg);color:var(--accent);}
+@keyframes fup{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+
+/* ── LOADER ────────────────────────────────── */
+.loader-bg{position:fixed;inset:0;background:rgba(249,248,246,.8);display:flex;align-items:center;justify-content:center;z-index:150;backdrop-filter:blur(2px);}
+.loader-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px 36px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.08);}
+.spin{width:30px;height:30px;border:2.5px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:sp .65s linear infinite;margin:0 auto 10px;}
+.spin-lbl{font-size:13px;color:var(--ink3);}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- TOPBAR -->
+<header class="top">
+  <div class="top-brand">
+    <img src="/static/mailmind_logo.png" alt="M" onerror="this.style.display='none'">
+    <span class="brand-name">Mail<span class="brand-dot">Mind</span></span>
+  </div>
+  <div class="top-center">
+    <div class="search-box">
+      <span class="search-ico">⌕</span>
+      <input id="gSearch" placeholder="Search emails, contacts, templates…" onkeydown="if(event.key==='Enter')doSearch()">
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="top-user">
+      <div class="top-ava" id="topAva">{{ (user.name or 'U')[0].upper() }}</div>
+      <div>
+        <div class="top-uname" id="topName">{{ user.name or user.email.split('@')[0] }}</div>
+        <div class="top-uorg" id="topOrg">{{ org.name if org else '' }}</div>
+      </div>
+    </div>
+    <button class="new-email-btn" onclick="gotoCompose()">+ New Email</button>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="side">
+  {% if org %}
+  <div class="side-org">
+    <div class="side-org-name" id="sideOrgName">{{ org.name }}</div>
+    <div class="side-org-sub">@{{ org.domain }}</div>
+  </div>
+  {% endif %}
+
+  <div onclick="nav('home',this)"   class="nav-item active" id="n-home">  <span class="nav-ico">⊞</span>Home</div>
+  <div onclick="nav('compose',this)"class="nav-item"        id="n-compose"><span class="nav-ico">✎</span>Compose</div>
+  <div onclick="nav('inbox',this)"  class="nav-item"        id="n-inbox">  <span class="nav-ico">✉</span>Inbox<span class="nav-badge" id="nBadge">0</span></div>
+  <div onclick="nav('bulk',this)"   class="nav-item"        id="n-bulk">   <span class="nav-ico">⊕</span>Bulk Send</div>
+  <div onclick="nav('scheduled',this)" class="nav-item"     id="n-scheduled"><span class="nav-ico">◷</span>Scheduled</div>
+  <div onclick="nav('templates',this)" class="nav-item"     id="n-templates"><span class="nav-ico">▣</span>Templates</div>
+  <div class="side-sep"></div>
+  <div onclick="nav('settings',this)" class="nav-item"      id="n-settings"><span class="nav-ico">◌</span>Settings</div>
+  {% if user.role in ['org_admin','super_admin'] %}
+  <div onclick="location='/org-admin'" class="nav-item"><span class="nav-ico">⚙</span>Team</div>
+  {% endif %}
+  {% if user.role == 'super_admin' %}
+  <div onclick="location='/admin'"  class="nav-item"><span class="nav-ico">◈</span>Admin</div>
+  {% endif %}
+
+  <div class="side-bottom">
+    {% if org %}
+    <div class="plan-card">
+      <div class="plan-row"><span class="plan-name">{{ org.plan|upper }}</span><span class="plan-seats">{{ org.seats_used }}/{{ org.seats_total }}</span></div>
+      <div class="plan-bar"><div class="plan-fill" style="width:{{ [(org.seats_used/org.seats_total*100)|int,100]|min if org.seats_total else 0 }}%"></div></div>
+      <div class="plan-exp">Renews {{ org.valid_until }}</div>
+    </div>
+    {% endif %}
+    <a href="/logout" class="sign-out">Sign out</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ── HOME ──────────────────────────────────────────── -->
+<div id="v-home" class="view active">
+<div class="page">
+  <div id="gmBanner" style="display:none;"></div>
+
+  <div class="dash-hello">
+    <div class="dash-hello-name" id="helloName">Good morning</div>
+    <div class="dash-hello-sub" id="helloSub">Here's what needs your attention today.</div>
+  </div>
+
+  <div class="status-row">
+    <div class="stat" onclick="nav('inbox')">
+      <div class="stat-val" id="kImportant">—</div>
+      <div class="stat-label">Action Required</div>
+      <span class="stat-tag tag-a">Gmail Important</span>
+    </div>
+    <div class="stat" onclick="nav('inbox')">
+      <div class="stat-val" id="kUnanswered">—</div>
+      <div class="stat-label">Unanswered</div>
+      <span class="stat-tag tag-y">Need replies</span>
+    </div>
+    <div class="stat" onclick="nav('inbox')">
+      <div class="stat-val" id="kWaiting">—</div>
+      <div class="stat-label">Waiting Reply</div>
+      <span class="stat-tag tag-b">Sent, no response</span>
+    </div>
+    <div class="stat" onclick="nav('scheduled')">
+      <div class="stat-val" id="kScheduled">—</div>
+      <div class="stat-label">Scheduled Today</div>
+      <span class="stat-tag tag-g">Queued</span>
+    </div>
+  </div>
+
+  <!-- Compose box on home -->
+  <div class="compose-card">
+    <div class="compose-label">✎ What would you like to do?</div>
+    <div class="compose-input-row">
+      <textarea class="compose-ta" id="cmdHome" rows="2"
+        placeholder="Follow up with Daniel  ·  Invite Microsoft for placements  ·  Thank Harshitha…"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();homeGen()}"></textarea>
+      <button class="compose-send" onclick="homeGen()">→</button>
+    </div>
+    <div class="quick-row">
+      <button class="qchip" onclick="setQ('Follow up with Daniel about the placement drive')">Follow up with Daniel</button>
+      <button class="qchip" onclick="setQ('Invite Microsoft for campus placements')">Invite Microsoft</button>
+      <button class="qchip" onclick="setQ('Thank Harshitha for visiting campus')">Thank Harshitha</button>
+      <button class="qchip" onclick="setQ('Who should I follow up with?')">Who needs follow-up?</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── COMPOSE ────────────────────────────────────────── -->
+<div id="v-compose" class="view">
+<div class="page">
+
+  <div class="compose-card">
+    <div class="compose-label">✎ What would you like to do?</div>
+    <div class="compose-input-row">
+      <textarea class="compose-ta" id="cmdCompose" rows="2"
+        placeholder="Follow up with Daniel  ·  Invite Microsoft  ·  Reply to Harshitha  ·  Who needs follow-up?"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();doCompose()}"></textarea>
+      <button class="compose-send" onclick="doCompose()">→</button>
+    </div>
+    <div class="tone-row">
+      <span class="tone-lbl">Tone</span>
+      <button class="chip on" data-t="professional" onclick="pickTone(this)">Professional</button>
+      <button class="chip" data-t="formal"          onclick="pickTone(this)">Formal</button>
+      <button class="chip" data-t="friendly"        onclick="pickTone(this)">Friendly</button>
+      <button class="chip" data-t="executive"       onclick="pickTone(this)">Executive</button>
+      <button class="chip" data-t="academic"        onclick="pickTone(this)">Academic</button>
+    </div>
+    <div class="quick-row">
+      <button class="qchip" onclick="setQ('Follow up with Daniel')">Follow up</button>
+      <button class="qchip" onclick="setQ('Invite Microsoft for campus placements')">Invite company</button>
+      <button class="qchip" onclick="setQ('Thank Harshitha for visiting campus')">Send thanks</button>
+      <button class="qchip" onclick="setQ('Schedule thank you email for tomorrow 9 AM')">Schedule email</button>
+      <button class="qchip" onclick="setQ('Who should I follow up with?')">Inbox analysis</button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="resultArea" style="display:none;">
+    <div class="result-split">
+
+      <!-- Left context -->
+      <div class="ctx-stack">
+
+        <div class="scard">
+          <div class="scard-hd">
+            <span class="scard-title">Email History</span>
+            <span class="scard-meta" id="histCount"></span>
+          </div>
+          <div class="elist" id="histList"></div>
+          <button id="fullThreadBtn" style="display:none;width:100%;padding:9px;border:none;background:var(--bg);border-top:1px solid var(--border);font-size:12px;font-weight:700;color:var(--accent);cursor:pointer;" onclick="openThread()">View full thread →</button>
+        </div>
+
+        <div class="scard">
+          <div class="scard-hd"><span class="scard-title">Detected</span></div>
+          <div class="detail-grid">
+            <div class="dcell"><div class="dlbl">Intent</div><div class="dval"><span class="intent-pill" id="dIntent">—</span></div></div>
+            <div class="dcell"><div class="dlbl">To</div><div class="dval" id="dTo">—</div></div>
+            <div class="dcell"><div class="dlbl">Match</div><div class="dval" id="dConf">—</div></div>
+          </div>
+        </div>
+
+        <div class="scard" id="sugCard" style="display:none;">
+          <div class="scard-hd"><span class="scard-title">Suggestions</span></div>
+          <div style="padding:0 16px;" id="sugList"></div>
+        </div>
+
+      </div>
+
+      <!-- Draft -->
+      <div class="draft-card">
+        <div class="draft-meta">
+          <div class="draft-meta-top">
+            <span class="draft-label">Draft</span>
+            <div class="draft-btns">
+              <button class="dbtn" onclick="copyDraft()">Copy</button>
+              <button class="dbtn edit-tog" onclick="toggleEdit()">Edit</button>
+              <button class="dbtn" onclick="saveDraft()">Save Draft</button>
+            </div>
+          </div>
+          <div class="dfield"><span class="dflbl">Subject</span><span class="dfval" id="vSubj"></span></div>
+          <div class="dfield"><span class="dflbl">To</span><span class="dfval-to"><span id="vTo"></span></span></div>
+        </div>
+
+        <div id="bodyView" class="draft-body-view"></div>
+
+        <div id="bodyEdit" style="display:none;" class="draft-body-edit">
+          <label class="flabel">Subject</label><input type="text" id="eSubj" class="dei">
+          <label class="flabel">To</label><input type="text" id="eTo" class="dei">
+          <label class="flabel">Body</label>
+          <textarea id="eBody" class="deta"></textarea>
+          <button class="btn-ok" style="margin-top:9px;" onclick="commitEdit()">Save</button>
+        </div>
+
+        <div class="tool-strip">
+          <button class="tool" onclick="improve('improve')">Improve</button>
+          <button class="tool" onclick="improve('shorter')">Shorter</button>
+          <button class="tool" onclick="improve('formal')">Formal</button>
+          <button class="tool" onclick="improve('friendly')">Friendly</button>
+          <button class="tool" onclick="improve('grammar')">Grammar</button>
+          <button class="tool" onclick="improve('rewrite')">Rewrite</button>
+        </div>
+
+        <div class="refine-bar">
+          <div class="refine-inner">
+            <span style="color:var(--accent);font-size:13px;flex-shrink:0;">✎</span>
+            <input class="ref-inp" id="refInp" placeholder="Refine this draft… make it shorter · add meeting link · more formal" onkeydown="if(event.key==='Enter')refine()">
+            <button class="ref-go" onclick="refine()">Apply</button>
+          </div>
+          <div class="refine-chips">
+            <button class="chip" onclick="quickRef('Make it shorter')">Shorter</button>
+            <button class="chip" onclick="quickRef('More formal')">Formal</button>
+            <button class="chip" onclick="quickRef('Add a call to action')">Add CTA</button>
+            <button class="chip" onclick="quickRef('Fix all grammar')">Grammar</button>
+          </div>
+        </div>
+
+        <div class="send-bar">
+          <button class="sbtn-p" onclick="openSend('now')">Send Now</button>
+          <button class="sbtn-s" onclick="openSend('schedule')">Schedule</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="memResult" style="display:none;" class="scard" style="margin-top:14px;">
+    <div class="scard-hd"><span class="scard-title">Inbox Analysis</span></div>
+    <pre style="padding:16px;font-size:13.5px;line-height:1.75;color:var(--ink2);white-space:pre-wrap;font-family:inherit;" id="memText"></pre>
+  </div>
+
+</div>
+</div>
+
+<!-- ── INBOX ──────────────────────────────────────────── -->
+<div id="v-inbox" class="view">
+<div class="page">
+  <div class="inbox-header">
+    <div class="inbox-title">Smart Inbox</div>
+    <div class="inbox-sub">Live from Gmail — Important, Starred, Unanswered threads</div>
+  </div>
+
+  <div class="inbox-stats">
+    <div class="istat"><div class="istat-val" id="si-i">—</div><div class="istat-lbl">Important</div></div>
+    <div class="istat"><div class="istat-val" id="si-s">—</div><div class="istat-lbl">Starred</div></div>
+    <div class="istat"><div class="istat-val" id="si-w">—</div><div class="istat-lbl">Waiting Reply</div></div>
+    <div class="istat"><div class="istat-val" id="si-t">—</div><div class="istat-lbl">Total</div></div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0;">
+    <div class="itabs-row" id="iTabs">
+      <div class="itab on" onclick="switchTab('all',this)">All</div>
+      <div class="itab" onclick="switchTab('important',this)">Important</div>
+      <div class="itab" onclick="switchTab('starred',this)">Starred</div>
+      <div class="itab" onclick="switchTab('unread',this)">Unread</div>
+      <div class="itab" onclick="switchTab('waiting',this)">Waiting Reply</div>
+    </div>
+    <button onclick="loadInbox()" style="background:none;border:none;cursor:pointer;font-size:12px;font-weight:600;color:var(--ink3);padding:4px 8px;border-radius:6px;transition:all .15s;" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--ink3)'">↻ Refresh</button>
+  </div>
+
+  <div class="inbox-list" id="inboxList">
+    <div class="empty-state"><div class="empty-ico">✉</div><div class="empty-t">Loading inbox…</div></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ── BULK SEND ──────────────────────────────────────── -->
+<div id="v-bulk" class="view">
+<div class="page">
+  <div class="bulk-title">Bulk Send</div>
+  <div class="bulk-sub">Fill a template with data from your Excel file and send personalised emails — no AI generation needed.</div>
+
+  <!-- STEP 1: Template + Step 2: Excel — side by side at top -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+
+    <!-- STEP 1: Template -->
+    <div class="scard">
+      <div class="scard-hd">
+        <span class="scard-title">Step 1 — Email Template</span>
+        <button class="scard-action" onclick="loadBulkTemplates()">↻ Refresh</button>
+      </div>
+      <div style="padding:14px;">
+
+        <!-- Template selector -->
+        <div style="margin-bottom:10px;">
+          <label class="flabel" style="display:block;margin-bottom:5px;">Select Template</label>
+          <select id="bulkTplSelect" class="fselect" style="width:100%;" onchange="onTplSelect()">
+            <option value="">— Choose a template or write below —</option>
+          </select>
+        </div>
+
+        <!-- OR: Manual template -->
+        <div style="margin-bottom:8px;">
+          <label class="flabel" style="display:block;margin-bottom:5px;">
+            Template Subject
+            <span style="font-weight:400;color:var(--ink3);text-transform:none;letter-spacing:0;"> — use {{CompanyName}}, {{Name}}, {{Salutation}}, {{SPC}}, {{Contact}}</span>
+          </label>
+          <input type="text" id="tplSubject" class="finput" placeholder="e.g. IIM Sambalpur | Inviting {{CompanyName}} for Campus Recruitment">
+        </div>
+        <div>
+          <label class="flabel" style="display:block;margin-bottom:5px;">Template Body</label>
+          <textarea id="tplBody" class="dei deta" style="min-height:260px;font-size:12.5px;line-height:1.7;" placeholder="Dear {{Salutation}} {{Name}},&#10;&#10;Greetings from IIM Sambalpur!&#10;&#10;We invite {{CompanyName}} to hire from our MBA talent pool...&#10;&#10;Kind Regards,&#10;{{SPC}}&#10;Placement Committee&#10;M: +91 {{Contact}}"></textarea>
+        </div>
+
+        <!-- Placeholder reference -->
+        <div style="margin-top:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:7px;font-size:12px;color:var(--ink3);line-height:1.7;">
+          <strong style="color:var(--ink2);">Available placeholders:</strong><br>
+          <code style="color:var(--accent);">{{Salutation}}</code> · <code style="color:var(--accent);">{{Name}}</code> · <code style="color:var(--accent);">{{CompanyName}}</code> · <code style="color:var(--accent);">{{SPC}}</code> · <code style="color:var(--accent);">{{Contact}}</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: Excel Upload -->
+    <div class="scard">
+      <div class="scard-hd"><span class="scard-title">Step 2 — Upload Lead List</span></div>
+      <div style="padding:14px;">
+
+        <div id="uploadZone" class="upload-zone" style="padding:28px;"
+          onclick="document.getElementById('xlsxFile').click()"
+          ondragover="event.preventDefault();this.classList.add('drag')"
+          ondragleave="this.classList.remove('drag')"
+          ondrop="dropXlsx(event)">
+          <input type="file" id="xlsxFile" accept=".xlsx,.xls" onchange="readXlsx(this.files[0])">
+          <div class="upload-ico" style="font-size:26px;">📊</div>
+          <div class="upload-t" style="font-size:13.5px;">Upload Excel file</div>
+          <div class="upload-s" style="font-size:12px;">
+            Drag &amp; drop or click<br>
+            Columns: <strong>Salutation · Name · Company<br>Recipient Mail · SPC Name · SPC Contact</strong>
+          </div>
+        </div>
+
+        <div id="leadLoaded" style="display:none;margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-size:13px;font-weight:700;color:var(--green);">✓ <span id="leadCount">0</span> contacts loaded</div>
+            <button onclick="document.getElementById('xlsxFile').click()" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--ink3);font-weight:600;">Change file</button>
+          </div>
+          <div style="overflow-x:auto;max-height:240px;overflow-y:auto;">
+            <table class="lead-tbl">
+              <thead><tr><th>#</th><th>Name</th><th>Company</th><th>Email</th><th>SPC</th><th>Contact</th></tr></thead>
+              <tbody id="leadBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: Preview + Send -->
+  <div id="bulkStep3" style="display:none;" class="scard">
+    <div class="scard-hd">
+      <span class="scard-title">Step 3 — Preview &amp; Send</span>
+      <button class="scard-action" onclick="previewFirst()">Preview first email →</button>
+    </div>
+    <div style="padding:14px;">
+
+      <!-- Preview of first email -->
+      <div id="bulkPreviewBox" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px;font-size:13px;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);margin-bottom:8px;">Preview — first contact</div>
+        <div style="font-weight:700;color:var(--ink);margin-bottom:6px;font-size:14px;" id="pvSubj"></div>
+        <pre style="white-space:pre-wrap;font-family:inherit;line-height:1.75;color:var(--ink2);font-size:13px;" id="pvBody"></pre>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+        <div class="fgroup">
+          <label class="flabel">Action</label>
+          <select id="bulkAction" class="fselect">
+            <option value="draft">Save as Gmail Drafts</option>
+            <option value="send">Send Immediately</option>
+          </select>
+        </div>
+        <button class="bulk-run-btn" id="bulkRunBtn" onclick="runBulk()">
+          <span id="bulkBtnLbl">Save All as Drafts</span>
+        </button>
+      </div>
+
+      <div style="margin-top:10px;padding:10px 13px;background:var(--amber-bg);border:1px solid #E8CEAA;border-radius:7px;font-size:12.5px;color:var(--amber);">
+        ⚠ Save as Gmail Drafts first — review in Gmail before sending.
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div id="bulkProg" style="display:none;" class="prog-wrap" style="margin-top:14px;">
+    <div class="prog-top"><span id="progLbl">Processing…</span><span id="progPct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+
+  <!-- Results table -->
+  <div id="bulkResults" style="display:none;margin-top:14px;" class="scard">
+    <div class="scard-hd"><span class="scard-title">Results</span></div>
+    <div id="bulkResultsGrid" style="padding:14px;"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ── SCHEDULED ──────────────────────────────────────── -->
+<div id="v-scheduled" class="view">
+<div class="page">
+  <div class="sched-title">Scheduled</div>
+  <div class="sched-sub">Emails queued for automatic delivery.</div>
+  <table class="data-tbl">
+    <thead><tr><th>Recipient</th><th>Subject</th><th>Send At</th><th>Status</th></tr></thead>
+    <tbody id="schedBody"><tr><td colspan="4"><div class="empty-state"><div class="empty-ico">◷</div><div class="empty-t">No scheduled emails</div></div></td></tr></tbody>
+  </table>
+</div>
+</div>
+
+<!-- ── TEMPLATES ──────────────────────────────────────── -->
+<div id="v-templates" class="view">
+<div class="page">
+  <div style="font-size:18px;font-weight:700;letter-spacing:-.3px;margin-bottom:20px;">Templates</div>
+  <div class="tpl-grid" id="tplGrid">
+    <div class="empty-state" style="grid-column:1/-1;"><div class="empty-ico">▣</div><div class="empty-t">Loading…</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ── SETTINGS ──────────────────────────────────────── -->
+<div id="v-settings" class="view">
+<div class="page">
+  <div class="settings-title">Settings</div>
+  <div class="settings-grid">
+
+    <div class="scard">
+      <div class="scard-hd"><span class="scard-title">Preferences</span></div>
+      <div style="padding:16px;">
+        <div style="margin-bottom:12px;">
+          <label class="flabel" style="display:block;margin-bottom:5px;">Email Signature</label>
+          <textarea id="pSig" class="dei deta" style="min-height:80px;"></textarea>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label class="flabel" style="display:block;margin-bottom:5px;">Default Tone</label>
+          <select id="pTone" class="fselect" style="width:100%;">
+            <option value="professional">Professional</option>
+            <option value="formal">Formal</option>
+            <option value="friendly">Friendly</option>
+            <option value="executive">Executive</option>
+          </select>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label class="flabel" style="display:block;margin-bottom:5px;">Writing Style Notes</label>
+          <input type="text" id="pStyle" class="dei finput" placeholder="e.g. Always be concise, mention your organisation">
+        </div>
+        <button class="btn-ok" onclick="savePrefs()">Save Preferences</button>
+      </div>
+    </div>
+
+    <div class="scard">
+      <div class="scard-hd"><span class="scard-title">Support</span></div>
+      <div style="padding:16px;">
+        <div style="margin-bottom:12px;">
+          <label class="flabel" style="display:block;margin-bottom:5px;">Subject</label>
+          <input type="text" id="tSub" class="dei finput" placeholder="Brief description of your issue">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label class="flabel" style="display:block;margin-bottom:5px;">Message</label>
+          <textarea id="tMsg" class="dei deta" style="min-height:80px;" placeholder="Describe in detail…"></textarea>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label class="flabel" style="display:block;margin-bottom:5px;">Priority</label>
+          <select id="tPri" class="fselect" style="width:100%;"><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select>
+        </div>
+        <button class="btn-ok" onclick="submitTicket()">Submit Ticket</button>
+      </div>
+      <div style="border-top:1px solid var(--border);">
+        <div style="padding:12px 16px;font-size:12px;font-weight:700;color:var(--ink3);">MY TICKETS</div>
+        <div id="ticketList"><div style="padding:12px 16px;font-size:13px;color:var(--ink3);">No tickets yet.</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+</main>
+</div>
+
+<!-- SEND MODAL -->
+<div id="sendModal" class="modal-bg" style="display:none;" onclick="if(event.target.id==='sendModal')closeM('sendModal')">
+<div class="modal">
+  <div class="mhd"><span class="mtitle" id="sendTitle">Send Email</span><button class="mclose" onclick="closeM('sendModal')">✕</button></div>
+  <div class="mbody">
+    <div id="thrChoice" style="display:none;margin-bottom:14px;">
+      <div class="flabel" style="display:block;margin-bottom:7px;">How to send?</div>
+      <div class="thr-choice">
+        <label class="thr-opt"><input type="radio" name="rm" value="thread" checked><div class="thr-box"><span class="thr-ico">↩</span><div><div class="thr-t">Reply in thread</div><div class="thr-d">Continues conversation</div></div></div></label>
+        <label class="thr-opt"><input type="radio" name="rm" value="new"><div class="thr-box"><span class="thr-ico">✉</span><div><div class="thr-t">New email</div><div class="thr-d">Fresh conversation</div></div></div></label>
+      </div>
+    </div>
+    <div id="schedPick" style="display:none;margin-bottom:14px;">
+      <div class="flabel" style="display:block;margin-bottom:7px;">Schedule for</div>
+      <div class="sched-row"><div><label class="flabel" style="display:block;margin-bottom:5px;">Date</label><input type="date" id="mDate" class="dei finput"></div><div><label class="flabel" style="display:block;margin-bottom:5px;">Time</label><input type="time" id="mTime" class="dei finput"></div></div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label class="flabel" style="display:block;margin-bottom:5px;">Confirm Recipient</label>
+      <input type="email" id="confRecip" class="dei finput">
+      <div style="font-size:11px;color:var(--ink3);margin-top:4px;">Verify before sending</div>
+    </div>
+    <div class="prev-box"><div class="prev-row"><span class="prev-k">Subject:</span><span id="prevSubj"></span></div></div>
+  </div>
+  <div class="mfoot"><button class="btn-cancel" onclick="closeM('sendModal')">Cancel</button><button class="btn-ok" id="confBtn" onclick="confirmSend()">Send Now</button></div>
+</div>
+</div>
+
+<!-- AMBIGUOUS MODAL -->
+<div id="ambigModal" class="modal-bg" style="display:none;" onclick="if(event.target.id==='ambigModal')closeM('ambigModal')">
+<div class="modal">
+  <div class="mhd"><span class="mtitle">Multiple contacts found</span><button class="mclose" onclick="closeM('ambigModal')">✕</button></div>
+  <div class="mbody"><p id="ambigMsg" style="font-size:13px;color:var(--ink3);margin-bottom:13px;"></p><div id="ambigChoices"></div></div>
+  <div class="mfoot"><button class="btn-cancel" onclick="closeM('ambigModal')">Cancel</button></div>
+</div>
+</div>
+
+<!-- THREAD MODAL -->
+<div id="threadModal" class="modal-bg" style="display:none;" onclick="if(event.target.id==='threadModal')closeM('threadModal')">
+<div class="modal modal-wide">
+  <div class="mhd"><span class="mtitle">Conversation Thread</span><button class="mclose" onclick="closeM('threadModal')">✕</button></div>
+  <div class="mbody" id="threadBody" style="max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;"></div>
+</div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<div id="loaderEl" class="loader-bg" style="display:none;"><div class="loader-box"><div class="spin"></div><div class="spin-lbl" id="spinLbl">Processing…</div></div></div>
+
+<script>
+/* ── STATE ────────────────────────────────── */
+const S={
+  subject:'',body:'',to:'',toName:'',
+  threadId:'',inReplyTo:'',refs:'',
+  isReply:false,tone:'professional',
+  editMode:false,convEmails:[],
+  sendMode:'now',
+};
+let _inbox={},_activeTab='all',_leads=[];
+const VIEWS=['home','compose','inbox','bulk','scheduled','templates','settings'];
+
+/* ── INIT ─────────────────────────────────── */
+(function(){
+  const d=new Date();
+  document.getElementById('mDate').value=d.toISOString().slice(0,10);
+  document.getElementById('mTime').value='09:00';
+  checkAuth();
+  setTimeout(loadBrief,200);
+  setTimeout(loadScheduled,300);
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('gSearch').focus();}
+  });
+  document.getElementById('bulkAction').addEventListener('change',function(){
+    document.getElementById('bulkBtnLbl').textContent=this.value==='send'?'Generate & Send Now':'Generate & Save Drafts';
+  });
+})();
+
+/* ── NAV ──────────────────────────────────── */
+function nav(name,el){
+  VIEWS.forEach(v=>{const x=document.getElementById('v-'+v);if(x)x.classList.toggle('active',v===name);});
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const ne=el||(typeof el==='undefined'?document.getElementById('n-'+name):null);
+  if(ne&&ne.classList&&ne.classList.contains('nav-item'))ne.classList.add('active');
+  else if(document.getElementById('n-'+name))document.getElementById('n-'+name).classList.add('active');
+  if(name==='inbox')loadInbox();
+  if(name==='scheduled')loadScheduled();
+  if(name==='templates')loadTemplates();
+  if(name==='settings'){loadPrefs();loadTickets();}
+}
+function closeM(id){document.getElementById(id).style.display='none';}
+function gotoCompose(){nav('compose');document.getElementById('cmdCompose').focus();}
+
+/* ── AUTH ─────────────────────────────────── */
+async function checkAuth(){
+  try{
+    const d=await(await fetch('/auth-status')).json();
+    const b=document.getElementById('gmBanner');
+    if(!d.connected){b.className='banner b-err';b.innerHTML='Gmail not connected — please <a href="/logout" style="font-weight:700;text-decoration:underline;">sign out and sign in again</a>. <button class="bx" onclick="this.parentElement.style.display=\'none\'">✕</button>';b.style.display='flex';}
+  }catch(e){}
+}
+
+/* ── BRIEF / KPIs ─────────────────────────── */
+async function loadBrief(){
+  try{
+    const d=await(await fetch('/morning-brief')).json();
+    if(!d.connected)return;
+    if(d.user_avatar){const a=document.getElementById('topAva');if(a)a.innerHTML=`<img src="${d.user_avatar}" onerror="this.remove()">`;}
+    if(d.user_name){document.getElementById('topName').textContent=d.user_name;document.getElementById('helloName').textContent=`Good morning, ${d.user_name.split(' ')[0]}.`;}
+    if(d.org_name){document.getElementById('topOrg').textContent=d.org_name;const o=document.getElementById('sideOrgName');if(o)o.textContent=d.org_name;}
+    document.getElementById('kImportant').textContent=d.action??'—';
+    document.getElementById('kUnanswered').textContent=d.followups??'—';
+    document.getElementById('kWaiting').textContent=d.waiting??'—';
+    document.getElementById('kScheduled').textContent=d.scheduled??'—';
+    document.getElementById('helloSub').textContent=d.brief||'Here\'s what needs your attention today.';
+    const n=(d.action||0)+(d.followups||0);
+    if(n>0){const b=document.getElementById('nBadge');b.style.display='inline';b.textContent=n;}
+  }catch(e){}
+}
+
+/* ── COMPOSE ──────────────────────────────── */
+function setQ(t){document.getElementById('cmdHome').value=t;document.getElementById('cmdCompose').value=t;}
+function pickTone(el){document.querySelectorAll('.tone-row .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');S.tone=el.dataset.t;}
+
+async function homeGen(){
+  const cmd=document.getElementById('cmdHome').value.trim();
+  if(!cmd)return;
+  document.getElementById('cmdCompose').value=cmd;
+  nav('compose');
+  await doGenerate(cmd);
+}
+async function doCompose(){
+  const cmd=document.getElementById('cmdCompose').value.trim();
+  if(!cmd){toast('Enter a command first.','err');return;}
+  await doGenerate(cmd);
+}
+async function doSearch(){
+  const q=document.getElementById('gSearch').value.trim();
+  if(!q)return;
+  document.getElementById('cmdCompose').value=q;
+  nav('compose');
+  await doGenerate(q);
+}
+
+async function doGenerate(command){
+  loader(true,'Generating…');
+  hideResult();
+  const fd=new FormData();fd.append('command',command);fd.append('tone',S.tone);
+  try{
+    const d=await(await fetch('/generate',{method:'POST',body:fd})).json();
+    loader(false);
+    if(d.type==='error'){toast(d.message,'err');return;}
+    if(d.type==='quota_error'){toast('Gemini quota exceeded. Contact your admin.','err');return;}
+    if(d.type==='ambiguous'){
+      document.getElementById('ambigMsg').textContent=d.message;
+      const c=document.getElementById('ambigChoices');c.innerHTML='';
+      d.choices.forEach(ch=>{
+        const b=document.createElement('button');b.className='ambig-btn';
+        b.innerHTML=`<div class="amb-ava">${(ch.name||ch.email)[0].toUpperCase()}</div><div><div class="amb-name">${ch.name||ch.email}</div><div class="amb-email">${ch.email}</div></div><span class="amb-arr">→</span>`;
+        b.onclick=()=>{closeM('ambigModal');genForced(d.command,d.tone,ch.email);};
+        c.appendChild(b);
+      });
+      document.getElementById('ambigModal').style.display='flex';
+      return;
+    }
+    if(d.type==='memory'){document.getElementById('memResult').style.display='';document.getElementById('memText').textContent=d.analysis;return;}
+    populateDraft(d);
+    postChecks(d.subject,d.body);
+  }catch(e){loader(false);toast('Network error.','err');}
+}
+
+async function genForced(cmd,tone,email){
+  loader(true,'Generating…');
+  const fd=new FormData();fd.append('command',cmd);fd.append('tone',tone||S.tone);fd.append('forced_email',email);
+  try{const d=await(await fetch('/generate',{method:'POST',body:fd})).json();loader(false);if(d.type==='email')populateDraft(d);}catch(e){loader(false);}
+}
+
+function populateDraft(d){
+  S.subject=d.subject;S.body=d.body;S.to=d.recipient_email;S.toName=d.recipient_name;
+  S.threadId=d.thread_id;S.inReplyTo=d.in_reply_to;S.refs=d.references;S.isReply=d.is_reply_intent;S.convEmails=d.conv_emails||[];
+  document.getElementById('vSubj').textContent=d.subject;
+  document.getElementById('vTo').textContent=(d.recipient_name||'').replace(/<[^>]+>/g,'').trim()||d.recipient_email;
+  const bv=document.getElementById('bodyView');bv.textContent=d.body;bv.style.display='';
+  document.getElementById('bodyEdit').style.display='none';
+  document.getElementById('eSubj').value=d.subject;document.getElementById('eTo').value=d.recipient_email;document.getElementById('eBody').value=d.body;
+  const hl=document.getElementById('histList');hl.innerHTML='';
+  if(d.conv_emails?.length){
+    document.getElementById('histCount').textContent=d.email_count+' found';
+    document.getElementById('fullThreadBtn').style.display='';
+    d.conv_emails.slice(0,4).forEach(e=>{
+      const div=document.createElement('div');div.className='eitem';
+      div.innerHTML=`<div class="eava">${(e.sender||'?')[0].toUpperCase()}</div><div><div class="ename">${(e.sender||'').split('<')[0].trim()}</div><div class="esubj">${e.subject||''}</div><div class="eprev">${e.snippet||''}</div></div>`;
+      hl.appendChild(div);
+    });
+  }else{document.getElementById('histCount').textContent='No history';hl.innerHTML='<div class="empty-state" style="padding:20px;"><div>No previous emails found.</div></div>';document.getElementById('fullThreadBtn').style.display='none';}
+  document.getElementById('dIntent').textContent=d.intent;document.getElementById('dTo').textContent=d.recipient_name||d.recipient_email;document.getElementById('dConf').textContent=d.confidence+'%';
+  if(d.suggestions?.length){document.getElementById('sugCard').style.display='';document.getElementById('sugList').innerHTML=d.suggestions.map(s=>`<div class="sug-item"><span class="sug-dot">•</span>${s}</div>`).join('');}
+  if(d.template_used)toast(`Template matched: ${d.template_used}`,'ok');
+  if(S.editMode){S.editMode=false;document.getElementById('bodyEdit').style.display='none';document.getElementById('bodyView').style.display='';}
+  document.getElementById('resultArea').style.display='';
+}
+
+function toggleEdit(){S.editMode=!S.editMode;document.getElementById('bodyView').style.display=S.editMode?'none':'';document.getElementById('bodyEdit').style.display=S.editMode?'':'none';document.querySelector('.edit-tog').textContent=S.editMode?'Done':'Edit';}
+function commitEdit(){S.subject=document.getElementById('eSubj').value;S.body=document.getElementById('eBody').value;S.to=document.getElementById('eTo').value;document.getElementById('vSubj').textContent=S.subject;document.getElementById('vTo').textContent=S.to;document.getElementById('bodyView').textContent=S.body;toggleEdit();toast('Changes saved.','ok');}
+function copyDraft(){navigator.clipboard.writeText(`Subject: ${S.subject}\n\n${S.body}`).then(()=>toast('Copied!','ok'));}
+
+async function improve(mode){if(!S.body){toast('Generate an email first.','err');return;}loader(true,'Improving…');const fd=new FormData();fd.append('subject',S.subject);fd.append('body',S.body);fd.append('mode',mode);try{const d=await(await fetch('/improve',{method:'POST',body:fd})).json();loader(false);if(d.subject||d.body){S.subject=d.subject||S.subject;S.body=d.body||S.body;document.getElementById('vSubj').textContent=S.subject;document.getElementById('bodyView').textContent=S.body;document.getElementById('eSubj').value=S.subject;document.getElementById('eBody').value=S.body;toast('Done.','ok');}}catch(e){loader(false);}}
+
+function quickRef(t){document.getElementById('refInp').value=t;refine();}
+async function refine(){const inst=document.getElementById('refInp').value.trim();if(!inst){toast('Enter an instruction.','err');return;}loader(true,'Refining…');const fd=new FormData();fd.append('subject',S.subject);fd.append('body',S.body);fd.append('instruction',inst);try{const d=await(await fetch('/refine',{method:'POST',body:fd})).json();loader(false);if(d.ok){S.subject=d.subject;S.body=d.body;document.getElementById('vSubj').textContent=d.subject;document.getElementById('bodyView').textContent=d.body;document.getElementById('eSubj').value=d.subject;document.getElementById('eBody').value=d.body;document.getElementById('refInp').value='';toast('Done.','ok');}else toast(d.message||'Error.','err');}catch(e){loader(false);toast('Error.','err');}}
+
+function openSend(mode){S.sendMode=mode;const m=document.getElementById('sendModal');m.style.display='flex';document.getElementById('sendTitle').textContent=mode==='now'?'Send Email':'Schedule Email';document.getElementById('schedPick').style.display=mode==='schedule'?'':'none';document.getElementById('thrChoice').style.display=S.isReply&&S.threadId?'':'none';document.getElementById('confBtn').textContent=mode==='now'?'Send Now':'Confirm Schedule';document.getElementById('confRecip').value=S.to;document.getElementById('prevSubj').textContent=S.subject;if(S.isReply&&S.threadId){const r=document.querySelector('input[name="rm"][value="thread"]');if(r)r.checked=true;}else{const r=document.querySelector('input[name="rm"][value="new"]');if(r)r.checked=true;}}
+
+async function confirmSend(){const email=document.getElementById('confRecip').value.trim();if(!email){toast('Enter recipient email.','err');return;}S.to=email;closeM('sendModal');const rm=document.querySelector('input[name="rm"]:checked')?.value||'new';const fd=new FormData();fd.append('subject',S.subject);fd.append('body',S.body);fd.append('recipient_email',S.to);fd.append('reply_mode',rm);fd.append('thread_id',S.threadId);fd.append('in_reply_to',S.inReplyTo);fd.append('references',S.refs);let url='/send-now';if(S.sendMode==='schedule'){url='/schedule';fd.append('send_date',document.getElementById('mDate').value);fd.append('send_time',document.getElementById('mTime').value);}loader(true,S.sendMode==='now'?'Sending…':'Scheduling…');try{const d=await(await fetch(url,{method:'POST',body:fd})).json();loader(false);toast(d.message,d.ok?'ok':'err');if(d.ok)loadBrief();}catch(e){loader(false);toast('Error.','err');}}
+
+async function saveDraft(){if(!S.body){toast('Generate an email first.','err');return;}loader(true,'Saving to Gmail Drafts…');const fd=new FormData();fd.append('subject',S.subject);fd.append('body',S.body);fd.append('recipient_email',S.to);try{const d=await(await fetch('/create-draft',{method:'POST',body:fd})).json();loader(false);toast(d.message,d.ok?'ok':'err');}catch(e){loader(false);}}
+
+/* ── POST-GENERATE CHECKS ─────────────────── */
+async function postChecks(subj,body){
+  try{const fd=new FormData();fd.append('subject',subj);fd.append('body',body);const d=await(await fetch('/api/check-attachment',{method:'POST',body:fd})).json();if(d.mentioned)toast('Attachment mentioned — remember to attach the file.','err');}catch(e){}
+  try{const fd=new FormData();fd.append('subject',subj);fd.append('body',body);const d=await(await fetch('/api/detect-meeting',{method:'POST',body:fd})).json();if(d.has_meeting&&d.suggested_time)toast(`Meeting detected: "${d.suggested_time}" — consider adding to calendar.`,'ok');}catch(e){}
+}
+
+/* ── THREAD TIMELINE ──────────────────────── */
+async function openThread(){
+  document.getElementById('threadModal').style.display='flex';
+  const body=document.getElementById('threadBody');const me='{{ user.email }}';
+  if(S.threadId){body.innerHTML='<div class="empty-state"><div>Loading…</div></div>';try{const d=await(await fetch(`/api/conversation/${S.threadId}`)).json();if(d.messages?.length){renderTimeline(d.messages,body,me);return;}}catch(e){}}
+  if(S.convEmails?.length)renderTimeline(S.convEmails.map(e=>({...e,body:e.snippet||''})),body,me);
+  else body.innerHTML='<div class="empty-state"><div>No conversation history.</div></div>';
+}
+function renderTimeline(msgs,container,me){container.innerHTML='';msgs.forEach(msg=>{const isMe=(msg.sender_email||'').toLowerCase().includes((me||'').split('@')[0].toLowerCase());const n=(msg.sender||'?').split('<')[0].replace(/"/g,'').trim();const ds=msg.date?new Date(msg.date).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';const d=document.createElement('div');d.className='tl-msg'+(isMe?' me':'');d.innerHTML=`<div class="tl-ava" style="background:${isMe?'var(--accent)':'var(--bg)'};color:${isMe?'#fff':'var(--ink2)'};">${n[0].toUpperCase()}</div><div class="tl-bub"><div class="tl-from">${n}${ds?' · '+ds:''}</div><div class="tl-subj">${msg.subject||''}</div><div class="tl-txt">${(msg.body||msg.snippet||'').slice(0,500)}</div></div>`;container.appendChild(d);});}
+
+/* ── INBOX ────────────────────────────────── */
+async function loadInbox(){
+  document.getElementById('inboxList').innerHTML='<div class="empty-state"><div class="empty-ico">⟳</div><div class="empty-t">Loading live Gmail data…</div></div>';
+  try{
+    const r=await fetch('/smart-inbox');
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(d.error&&!d.all_emails?.length){document.getElementById('inboxList').innerHTML=`<div class="empty-state"><div class="empty-ico">⚠</div><div class="empty-t">${d.error}</div><div class="empty-s">Sign out and sign in again to reconnect Gmail.</div></div>`;return;}
+    _inbox=d;
+    ['si-i','si-s','si-w','si-t'].forEach((id,i)=>document.getElementById(id).textContent=[d.counts?.important,d.counts?.starred,d.counts?.waiting,d.counts?.total][i]||0);
+    buildTabs(d.user_labels||[]);
+    showTab(_activeTab);
+  }catch(e){document.getElementById('inboxList').innerHTML='<div class="empty-state"><div class="empty-ico">⚠</div><div class="empty-t">Could not load inbox</div><div class="empty-s">Check server terminal for details.</div></div>';}
+}
+
+function buildTabs(labels){
+  const c=document.getElementById('iTabs');
+  const base=[{k:'all',l:'All'},{k:'important',l:'Important'},{k:'starred',l:'Starred'},{k:'unread',l:'Unread'},{k:'waiting',l:'Waiting Reply'}];
+  labels.forEach(lb=>base.push({k:'label:'+lb.id,l:lb.name}));
+  c.innerHTML=base.map(t=>`<div class="itab${t.k===_activeTab?' on':''}" onclick="switchTab('${t.k}',this)">${t.l}</div>`).join('');
+}
+function switchTab(k,el){_activeTab=k;document.querySelectorAll('#iTabs .itab').forEach(t=>t.classList.remove('on'));if(el)el.classList.add('on');if(k.startsWith('label:')){fetchLabel(k.replace('label:',''));return;}const m={all:'all_emails',important:'important',starred:'starred',unread:'unread',waiting:'waiting'};renderInbox(_inbox[m[k]]||[]);}
+async function fetchLabel(id){document.getElementById('inboxList').innerHTML='<div class="empty-state"><div>Loading…</div></div>';try{const d=await(await fetch(`/api/gmail-label/${encodeURIComponent(id)}`)).json();renderInbox(d.emails||[]);}catch(e){document.getElementById('inboxList').innerHTML='<div class="empty-state"><div>Error.</div></div>';}}
+
+function renderInbox(items){
+  const div=document.getElementById('inboxList');
+  if(!items?.length){div.innerHTML='<div class="empty-state"><div class="empty-ico">✓</div><div class="empty-t">All clear</div><div class="empty-s">Nothing in this category.</div></div>';return;}
+  div.innerHTML=items.slice(0,25).map(e=>{
+    const n=(e.sender_name||e.sender||'Unknown').replace(/<[^>]+>/g,'').trim()||'Unknown';
+    const badges=[e.is_important?'<span class="pill pil-a">Important</span>':'',e.is_starred?'<span class="pill pil-y">Starred</span>':''].filter(Boolean).join('');
+    return `<div class="irow" onclick="inboxClick('${e.sender_email||''}','${(e.thread_id||'').replace(/'/g,'')}')">
+      <div class="iava">${n[0].toUpperCase()}</div>
+      <div class="ibody">
+        <div class="iname">${n}${e.is_unread?'<span class="udot"></span>':''} ${badges}</div>
+        <div class="isubj">${e.subject||'No subject'}</div>
+        <div class="iprev">${e.snippet||''}</div>
+      </div>
+      <div class="iside">
+        <span class="itime">${(e.date||'').slice(0,16)}</span>
+        <button class="irply" onclick="event.stopPropagation();replyTo('${e.sender_email||''}','${(e.thread_id||'').replace(/'/g,'')}')">Reply</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function inboxClick(se,ti){if(ti){S.threadId=ti;openThread();}else replyTo(se,ti);}
+function replyTo(se,ti){if(ti)S.threadId=ti;const cmd=se?`Reply to ${se}`:'Reply';document.getElementById('cmdCompose').value=cmd;nav('compose');doCompose();}
+
+/* ── SCHEDULED ────────────────────────────── */
+async function loadScheduled(){
+  try{
+    const d=await(await fetch('/scheduled-jobs')).json();
+    const tb=document.getElementById('schedBody');
+    if(!d.jobs?.length){tb.innerHTML='<tr><td colspan="4"><div class="empty-state"><div class="empty-ico">◷</div><div class="empty-t">No scheduled emails</div></div></td></tr>';document.getElementById('kScheduled').textContent='0';return;}
+    document.getElementById('kScheduled').textContent=d.jobs.length;
+    tb.innerHTML=d.jobs.map(j=>`<tr><td>${j.recipient}</td><td>${j.subject}</td><td>${j.send_at}</td><td><span class="pill ${j.status.includes('✅')?'pil-g':j.status.includes('❌')?'pil-a':'pil-y'}">${j.status}</span></td></tr>`).join('');
+  }catch(e){}
+}
+
+/* ── TEMPLATES ────────────────────────────── */
+async function loadTemplates(){
+  try{
+    const d=await(await fetch('/api/templates')).json();
+    const g=document.getElementById('tplGrid');
+    if(!d.templates?.length){g.innerHTML='<div class="empty-state" style="grid-column:1/-1;"><div class="empty-ico">▣</div><div class="empty-t">No templates yet</div><div class="empty-s">Contact your org admin to add shared templates.</div></div>';return;}
+    g.innerHTML=d.templates.map(t=>`<div class="tpl-card" onclick="useTpl('${t.name}')"><div class="tpl-name">${t.name}</div><div class="tpl-cat">${t.category}</div><div class="tpl-uses">Used ${t.use_count}×</div></div>`).join('');
+  }catch(e){}
+}
+function useTpl(name){document.getElementById('cmdCompose').value=`Use ${name} template`;nav('compose');doCompose();}
+
+/* ── BULK SEND — Template-based ──────────────────────── */
+function dropXlsx(e){
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.remove('drag');
+  const f=e.dataTransfer.files[0];if(f)readXlsx(f);
+}
+
+async function loadBulkTemplates(){
+  try{
+    const d=await(await fetch('/api/templates')).json();
+    const sel=document.getElementById('bulkTplSelect');
+    const curr=sel.value;
+    sel.innerHTML='<option value="">— Choose a template or write below —</option>';
+    (d.templates||[]).forEach(t=>{
+      const o=document.createElement('option');
+      o.value=JSON.stringify({subject:t.subject,body:t.body});
+      o.textContent=t.name;
+      sel.appendChild(o);
+    });
+    sel.value=curr;
+  }catch(e){}
+}
+
+function onTplSelect(){
+  const sel=document.getElementById('bulkTplSelect');
+  if(!sel.value)return;
+  try{
+    const t=JSON.parse(sel.value);
+    document.getElementById('tplSubject').value=t.subject||'';
+    document.getElementById('tplBody').value=t.body||'';
+    checkStep3();
+  }catch(e){}
+}
+
+function fillTemplate(subject, body, lead){
+  // Replace all placeholder variants
+  const map={
+    'CompanyName': lead.company,
+    'Company':     lead.company,
+    'Name':        lead.name,
+    'Salutation':  lead.salutation,
+    'SPC':         lead.spc,
+    'Contact':     lead.contact,
+  };
+  let s=subject, b=body;
+  for(const [k,v] of Object.entries(map)){
+    // Handle {{key}} and {{ key }}
+    const re=new RegExp(`\{\{\s*${k}\s*\}\}`,'gi');
+    s=s.replace(re, v||'');
+    b=b.replace(re, v||'');
+  }
+  return {subject:s, body:b};
+}
+
+async function readXlsx(file){
+  if(!file)return;
+  loader(true,'Reading file…');
+  const fd=new FormData();fd.append('file',file);
+  try{
+    const d=await(await fetch('/api/bulk-preview',{method:'POST',body:fd})).json();
+    loader(false);
+    if(!d.ok){toast(d.message||'Error reading file.','err');return;}
+    _leads=d.leads;
+    document.getElementById('leadCount').textContent=d.count;
+    document.getElementById('leadBody').innerHTML=d.leads.map((l,i)=>`<tr>
+      <td style="color:var(--ink3);font-size:12px;">${i+1}</td>
+      <td><strong>${l.name}</strong></td>
+      <td>${l.company}</td>
+      <td style="color:var(--blue);font-size:12px;">${l.email}</td>
+      <td style="font-size:12px;">${l.spc}</td>
+      <td style="font-size:12px;">${l.contact}</td>
+    </tr>`).join('');
+    document.getElementById('leadLoaded').style.display='';
+    document.getElementById('uploadZone').style.display='none';
+    toast(`${d.count} contacts loaded.`,'ok');
+    checkStep3();
+    loadBulkTemplates();
+  }catch(e){loader(false);toast('Error reading file.','err');}
+}
+
+function checkStep3(){
+  const hasLeads = _leads.length > 0;
+  const hasSubj  = document.getElementById('tplSubject').value.trim();
+  const hasBody  = document.getElementById('tplBody').value.trim();
+  document.getElementById('bulkStep3').style.display=(hasLeads&&hasSubj&&hasBody)?'':'none';
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  ['tplSubject','tplBody'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener('input',checkStep3);
+  });
+});
+
+function previewFirst(){
+  if(!_leads.length){toast('No leads loaded.','err');return;}
+  const subject=document.getElementById('tplSubject').value;
+  const body=document.getElementById('tplBody').value;
+  if(!subject||!body){toast('Template subject and body required.','err');return;}
+  const filled=fillTemplate(subject, body, _leads[0]);
+  document.getElementById('pvSubj').textContent=filled.subject;
+  document.getElementById('pvBody').textContent=filled.body;
+  document.getElementById('bulkPreviewBox').style.display='';
+}
+
+async function runBulk(){
+  const subject=document.getElementById('tplSubject').value.trim();
+  const body=document.getElementById('tplBody').value.trim();
+  if(!subject||!body){toast('Template subject and body are required.','err');return;}
+  if(!_leads.length){toast('No leads loaded.','err');return;}
+
+  const mode=document.getElementById('bulkAction').value;
+  const btn=document.getElementById('bulkRunBtn');
+  btn.disabled=true;
+
+  // Build all emails by merging template
+  const emails=_leads.map(l=>({
+    ...l,
+    ...fillTemplate(subject,body,l)
+  }));
+
+  document.getElementById('bulkProg').style.display='';
+  document.getElementById('bulkResults').style.display='none';
+  document.getElementById('progFill').style.width='5%';
+  document.getElementById('progLbl').textContent=`Sending ${emails.length} emails…`;
+  document.getElementById('progPct').textContent='…';
+
+  const fd=new FormData();
+  fd.append('emails', JSON.stringify(emails));
+  fd.append('send_mode', mode);
+
+  try{
+    const d=await(await fetch('/api/bulk-send-template',{method:'POST',body:fd})).json();
+    document.getElementById('progFill').style.width='100%';
+    document.getElementById('progLbl').textContent='Complete';
+    document.getElementById('progPct').textContent='100%';
+
+    const s=d.summary||{};
+    const action=mode==='send'?'sent':'saved as drafts';
+    const results=d.results||[];
+
+    document.getElementById('bulkResultsGrid').innerHTML=`
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
+        <div class="sum-cell"><div class="sum-val" style="color:var(--green);">${s.processed||0}</div><div class="sum-lbl">${action}</div></div>
+        <div class="sum-cell"><div class="sum-val" style="color:var(--accent);">${s.failed||0}</div><div class="sum-lbl">failed</div></div>
+        <div class="sum-cell"><div class="sum-val" style="color:var(--ink);">${s.total||0}</div><div class="sum-lbl">total</div></div>
+      </div>
+      <table class="lead-tbl">
+        <thead><tr><th>#</th><th>Name</th><th>Company</th><th>Email</th><th>Subject sent</th><th>Status</th></tr></thead>
+        <tbody>${results.map((r,i)=>`<tr>
+          <td style="color:var(--ink3);font-size:12px;">${i+1}</td>
+          <td><strong>${r.name||''}</strong></td>
+          <td style="font-size:12px;">${r.company||''}</td>
+          <td style="color:var(--blue);font-size:12px;">${r.email||''}</td>
+          <td style="font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.subject||''}</td>
+          <td><span class="${r.status==='sent'?'status-sent':r.status==='drafted'?'status-drafted':r.status==='failed'?'status-failed':'status-skipped'}">${r.status==='drafted'?'Draft saved':r.status==='sent'?'Sent':r.status==='failed'?'Failed':'Skipped'}</span></td>
+        </tr>`).join('')}</tbody>
+      </table>`;
+    document.getElementById('bulkResults').style.display='';
+    btn.disabled=false;
+    toast(`Done — ${s.processed||0} emails ${action}.`,'ok');
+  }catch(e){
+    toast('Error during sending.','err');
+    btn.disabled=false;
+  }
+}
+
+
+/* ── SETTINGS ─────────────────────────────── */
+async function loadPrefs(){try{const d=await(await fetch('/api/preferences')).json();if(d.signature)document.getElementById('pSig').value=d.signature;if(d.default_tone)document.getElementById('pTone').value=d.default_tone;if(d.writing_style)document.getElementById('pStyle').value=d.writing_style;}catch(e){}}
+async function savePrefs(){try{const fd=new FormData();fd.append('signature',document.getElementById('pSig').value);fd.append('default_tone',document.getElementById('pTone').value);fd.append('writing_style',document.getElementById('pStyle').value);const d=await(await fetch('/api/preferences',{method:'POST',body:fd})).json();toast(d.ok?'Preferences saved.':(d.message||'Error.'),d.ok?'ok':'err');}catch(e){toast('Error.','err');}}
+async function submitTicket(){const s=document.getElementById('tSub').value.trim();const m=document.getElementById('tMsg').value.trim();if(!s||!m){toast('Fill in subject and message.','err');return;}try{const fd=new FormData();fd.append('subject',s);fd.append('message',m);fd.append('priority',document.getElementById('tPri').value);const d=await(await fetch('/api/tickets',{method:'POST',body:fd})).json();toast(d.ok?'Ticket submitted.':(d.message||'Error.'),d.ok?'ok':'err');if(d.ok){document.getElementById('tSub').value='';document.getElementById('tMsg').value='';loadTickets();}}catch(e){toast('Error.','err');}}
+async function loadTickets(){try{const d=await(await fetch('/api/tickets')).json();const div=document.getElementById('ticketList');if(!d.tickets?.length){div.innerHTML='<div style="padding:12px 16px;font-size:13px;color:var(--ink3);">No tickets yet.</div>';return;}const cm={'open':'pil-y','in_progress':'pil-b','resolved':'pil-g','closed':'pil-a'};div.innerHTML=d.tickets.map(t=>`<div style="padding:10px 16px;border-top:1px solid var(--border);"><div style="display:flex;justify-content:space-between;margin-bottom:2px;"><span style="font-size:13px;font-weight:600;">${t.subject}</span><span class="pill ${cm[t.status]||'pil-y'}">${t.status}</span></div><div style="font-size:11px;color:var(--ink3);">${(t.created_at||'').slice(0,10)}</div></div>`).join('');}catch(e){}}
+
+/* ── UTILS ────────────────────────────────── */
+function hideResult(){['resultArea','memResult'].forEach(id=>{const x=document.getElementById(id);if(x)x.style.display='none';});}
+function loader(on,text){document.getElementById('loaderEl').style.display=on?'flex':'none';if(text)document.getElementById('spinLbl').textContent=text;}
+function toast(msg,type){const w=document.getElementById('toastWrap');const t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;w.appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(8px)';t.style.transition='all .3s';setTimeout(()=>t.remove(),320);},4000);}
+</script>
+</body>
+</html>

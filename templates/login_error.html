@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MailMind — Access Denied</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#07071a;color:#f0f0ff;min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.card{background:#0f0f2a;border:1px solid #1e1e40;border-radius:16px;padding:48px;max-width:480px;text-align:center;}
+.icon{font-size:48px;margin-bottom:20px;}
+h1{font-size:24px;font-weight:800;margin-bottom:12px;color:#ef4444;}
+p{color:#8888aa;font-size:15px;line-height:1.65;margin-bottom:28px;}
+.msg{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:14px;font-size:14px;color:#fca5a5;margin-bottom:24px;}
+a{display:inline-block;background:#7c3aed;color:white;border-radius:8px;padding:12px 28px;font-size:14px;font-weight:700;text-decoration:none;transition:background .2s;}
+a:hover{background:#6d28d9;}
+.contact{margin-top:20px;font-size:13px;color:#8888aa;}
+.contact a{background:none;color:#a855f7;padding:0;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon">🔒</div>
+  <h1>Access Denied</h1>
+  <p>MailMind uses domain-based access. Your organisation must be registered before you can sign in.</p>
+  <div class="msg">{{ msg }}</div>
+  <a href="/login">Try a different account →</a>
+  <div class="contact">
+    Need access? <a href="mailto:support@example.com">Contact MailMind</a>
+  </div>
+</div>
+</body>
+</html>

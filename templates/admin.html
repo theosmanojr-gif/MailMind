@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<title>MailMind — Super Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#0b0b1a;--sidebar:#0f0f24;--panel:#141428;--panel2:#1a1a35;--border:#1e1e42;--accent:#7c3aed;--accent2:#6d28d9;--accent-light:rgba(124,58,237,.12);--text:#e8e8f8;--sub:#6666a0;--muted:#4a4a78;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--blue:#3b82f6;--orange:#f97316;--radius:12px;--radius-sm:8px;}
+[data-theme="light"]{--bg:#f0eff8;--sidebar:#fff;--panel:#fff;--panel2:#f8f7fc;--border:#e2e0f0;--text:#1a1a2e;--sub:#8888b0;--muted:#aaaacc;--accent-light:rgba(124,58,237,.08);}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:13px;}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh;}
+
+/* TOPBAR */
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--border);background:var(--sidebar);height:52px;position:sticky;top:0;z-index:50;}
+.brand{display:flex;align-items:center;gap:8px;width:200px;}
+.brand-name{font-size:15px;font-weight:800;}
+.super-badge{background:rgba(239,68,68,.15);color:var(--red);border-radius:6px;padding:2px 8px;font-size:10px;font-weight:700;border:1px solid rgba(239,68,68,.3);}
+.topbar-search{flex:1;max-width:500px;display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:7px 12px;}
+.topbar-search:focus-within{border-color:var(--accent);}
+.topbar-search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:13px;}
+.topbar-search input::placeholder{color:var(--muted);}
+.topbar-search kbd{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-size:10px;color:var(--sub);}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.icon-btn{background:none;border:none;color:var(--sub);padding:6px;border-radius:var(--radius-sm);transition:all .15s;font-size:16px;position:relative;}
+.icon-btn:hover{background:var(--accent-light);color:var(--accent);}
+.notif-badge{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:var(--red);color:white;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.user-chip{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:var(--radius-sm);}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:var(--accent);color:white;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;}
+
+/* SIDEBAR */
+.sidebar{background:var(--sidebar);border-right:1px solid var(--border);padding:12px 10px;display:flex;flex-direction:column;gap:2px;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;}
+.sidebar-section{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;padding:10px 10px 4px;margin-top:4px;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--radius-sm);color:var(--sub);cursor:pointer;font-size:13px;font-weight:500;transition:all .15s;}
+.nav-item:hover{background:var(--accent-light);color:var(--text);}
+.nav-item.active{background:var(--accent-light);color:var(--accent);font-weight:700;}
+.nav-item .ni{font-size:14px;width:18px;text-align:center;flex-shrink:0;}
+.sidebar-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--border);}
+.sys-status{display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:12px;}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;}
+.status-text{color:var(--sub);}
+.status-sub{font-size:11px;color:var(--green);margin-left:14px;padding-left:10px;}
+
+/* MAIN */
+.main{padding:20px 24px;overflow-y:auto;}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.page-title{font-size:20px;font-weight:800;}
+.page-sub{font-size:12px;color:var(--sub);margin-top:3px;}
+.btn{background:var(--accent);color:white;border:none;border-radius:var(--radius-sm);padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;}
+.btn:hover{background:var(--accent2);}
+.btn-sm{padding:5px 12px;font-size:12px;}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--sub);}
+.btn-outline:hover{border-color:var(--accent);color:var(--text);}
+
+/* KPI ROW */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px;}
+.kpi{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;align-items:flex-start;gap:12px;}
+.kpi-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.kpi-icon.purple{background:rgba(124,58,237,.12);}
+.kpi-icon.blue{background:rgba(59,130,246,.12);}
+.kpi-icon.green{background:rgba(16,185,129,.12);}
+.kpi-icon.yellow{background:rgba(245,158,11,.12);}
+.kpi-icon.orange{background:rgba(249,115,22,.12);}
+.kpi-val{font-size:26px;font-weight:800;line-height:1;margin-bottom:3px;}
+.kpi-label{font-size:11px;color:var(--sub);}
+.kpi-change{font-size:11px;color:var(--green);margin-top:4px;display:flex;align-items:center;gap:3px;}
+.kpi-change.down{color:var(--red);}
+
+/* GRID */
+.grid-main{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-bottom:16px;}
+.grid-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+
+/* PANEL */
+.panel-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.pc-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);}
+.pc-title{font-size:14px;font-weight:700;}
+.pc-sub{font-size:12px;color:var(--sub);margin-top:2px;}
+.pc-action{font-size:12px;color:var(--accent);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead{background:var(--panel2);}
+th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);border-bottom:1px solid var(--border);}
+td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:var(--panel2);cursor:pointer;}
+.badge{border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;display:inline-block;}
+.badge-green{background:rgba(16,185,129,.12);color:var(--green);}
+.badge-red{background:rgba(239,68,68,.12);color:var(--red);}
+.badge-yellow{background:rgba(245,158,11,.12);color:var(--yellow);}
+.badge-blue{background:rgba(59,130,246,.12);color:var(--blue);}
+.badge-purple{background:rgba(124,58,237,.12);color:var(--accent);}
+.badge-orange{background:rgba(249,115,22,.12);color:var(--orange);}
+.badge-gray{background:rgba(100,100,150,.12);color:var(--sub);}
+.seats-bar{display:flex;align-items:center;gap:8px;}
+.seats-track{flex:1;background:rgba(255,255,255,.06);border-radius:4px;height:6px;min-width:60px;}
+.seats-fill{border-radius:4px;height:6px;transition:width .4s;}
+.view-btn{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;color:var(--text);transition:all .15s;}
+.view-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* RIGHT PANEL */
+.donut-legend{display:flex;flex-direction:column;gap:8px;padding:14px 16px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:12px;}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.legend-label{flex:1;color:var(--sub);}
+.legend-val{font-weight:700;}
+.legend-pct{color:var(--muted);font-size:11px;margin-left:4px;}
+.donut-svg{display:block;margin:16px auto 8px;}
+
+/* ACTIVITY */
+.activity-item{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);}
+.activity-item:last-child{border:none;}
+.act-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.act-icon.green{background:rgba(16,185,129,.12);}
+.act-icon.blue{background:rgba(59,130,246,.12);}
+.act-icon.purple{background:rgba(124,58,237,.12);}
+.act-icon.yellow{background:rgba(245,158,11,.12);}
+.act-icon.orange{background:rgba(249,115,22,.12);}
+.act-content{flex:1;}
+.act-title{font-size:12.5px;font-weight:600;}
+.act-sub{font-size:11px;color:var(--sub);margin-top:1px;}
+.act-time{font-size:11px;color:var(--muted);}
+
+/* QUICK ACTIONS */
+.qa-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;transition:background .15s;border-bottom:1px solid var(--border);}
+.qa-item:hover{background:var(--panel2);}
+.qa-item:last-child{border:none;}
+.qa-icon{color:var(--accent);font-size:14px;width:20px;text-align:center;}
+.qa-text{font-size:12.5px;color:var(--sub);}
+.qa-text:hover{color:var(--text);}
+
+/* BOTTOM CARDS */
+.license-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.lic-stat{background:var(--panel);padding:16px;}
+.lic-val{font-size:24px;font-weight:800;margin-bottom:3px;}
+.lic-label{font-size:11px;color:var(--sub);}
+.lic-bar{height:4px;background:var(--border);border-radius:2px;margin-top:8px;}
+.lic-fill{height:4px;border-radius:2px;}
+.revenue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.rev-stat{background:var(--panel);padding:16px;}
+.rev-label{font-size:11px;color:var(--sub);margin-bottom:4px;}
+.rev-val{font-size:18px;font-weight:800;}
+.rev-change{font-size:11px;color:var(--green);margin-top:3px;}
+
+/* ADD FORM */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px;}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;}
+.field input,.field select{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;color:var(--text);font-size:13px;outline:none;font-family:inherit;transition:border-color .2s;}
+.field input:focus,.field select:focus{border-color:var(--accent);}
+.form-actions{display:flex;justify-content:flex-end;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(4px);}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:16px;width:540px;max-width:95vw;}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--border);font-weight:800;font-size:15px;}
+.modal-close{background:none;border:none;color:var(--sub);cursor:pointer;font-size:18px;}
+.modal-body{padding:20px 22px;}
+.modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--border);}
+.modal-cancel{background:var(--panel2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 18px;color:var(--sub);cursor:pointer;font-size:13px;}
+.modal-confirm{background:var(--accent);border:none;border-radius:var(--radius-sm);padding:9px 22px;color:white;cursor:pointer;font-size:13px;font-weight:700;}
+.modal-confirm:hover{background:var(--accent2);}
+.field-hint{font-size:11px;color:var(--green);margin-top:4px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:200;display:none;}
+.toast.ok{background:rgba(16,185,129,.15);border:1px solid var(--green);color:var(--green);}
+.toast.err{background:rgba(239,68,68,.15);border:1px solid var(--red);color:var(--red);}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="brand">
+    <img src="/static/mailmind_logo.png" style="height:28px;width:28px;object-fit:contain;border-radius:6px;">
+    <span class="brand-name">MailMind</span>
+    <span class="super-badge">SUPER ADMIN</span>
+  </div>
+  <div class="topbar-search">
+    <span style="color:var(--muted);">🔍</span>
+    <input type="text" placeholder="Search organisations, users, emails, templates...">
+    <kbd>⌘+K</kbd>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn">🔔<span class="notif-badge">5</span></button>
+    <button class="icon-btn">❓</button>
+    <div class="user-chip">
+      <div class="user-avatar">{{ user.name[0].upper() if user.name else 'M' }}</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;">{{ user.name or 'MailMind User' }}</div>
+        <div style="font-size:10px;color:var(--sub);">Super Admin</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section">Main</div>
+  <div class="nav-item active" onclick="showTab('dashboard',this)"><span class="ni">⊞</span> Dashboard</div>
+  <div class="nav-item" onclick="showTab('organisations',this)"><span class="ni">🏢</span> Organisations</div>
+  <div class="nav-item" onclick="showTab('users-tab',this)"><span class="ni">👥</span> Users</div>
+  <div class="nav-item" onclick="showTab('billing',this)"><span class="ni">💳</span> Plans & Billing</div>
+  <div class="nav-item" onclick="showTab('templates-tab',this)"><span class="ni">📋</span> Templates</div>
+  <div class="nav-item" onclick="showTab('analytics-tab',this)"><span class="ni">📊</span> Analytics</div>
+  <div class="nav-item" onclick="showTab('api-tab',this)"><span class="ni">🔌</span> API & Integrations</div>
+  <div class="nav-item" onclick="showTab('logs',this)"><span class="ni">📋</span> Activity Logs</div>
+  <div class="nav-item" onclick="showTab('system',this)"><span class="ni">🖥</span> System Health</div>
+
+  <div class="sidebar-section">Support</div>
+  <div class="nav-item"><span class="ni">🎫</span> Support Tickets</div>
+  <div class="nav-item"><span class="ni">❓</span> Help Center</div>
+
+  <div class="sidebar-section">System</div>
+  <div class="nav-item"><span class="ni">⚙</span> Settings</div>
+  <div class="nav-item"><span class="ni">👑</span> Roles & Permissions</div>
+  <div class="nav-item"><span class="ni">🔒</span> Security</div>
+  <div class="nav-item"><span class="ni">📜</span> Audit Logs</div>
+
+  <div class="sidebar-footer">
+    <div class="sys-status">
+      <div class="status-dot"></div>
+      <div>
+        <div style="font-size:12px;font-weight:700;">System Status</div>
+        <div style="font-size:11px;color:var(--green);">All systems operational</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;padding:0 10px 8px;">
+      <a href="/app" class="btn btn-sm btn-outline" style="flex:1;justify-content:center;">← App</a>
+      <a href="/logout" class="btn btn-sm btn-outline" style="flex:1;justify-content:center;">Logout</a>
+    </div>
+    <div style="font-size:10px;color:var(--muted);text-align:center;padding-bottom:4px;">Version 4.0.0</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ══ DASHBOARD TAB ══════════════════════════════════════════════════════ -->
+<div id="tab-dashboard">
+
+  <!-- KPI Row -->
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-icon purple">🏢</div>
+      <div><div class="kpi-val">{{ stats.total_orgs or 0 }}</div><div class="kpi-label">Total Organisations</div><div class="kpi-change">↑ 20% vs last month</div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-icon blue">👥</div>
+      <div><div class="kpi-val">{{ stats.total_users or 0 }}</div><div class="kpi-label">Total Users</div><div class="kpi-change">↑ 18% vs last month</div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-icon green">✉️</div>
+      <div><div class="kpi-val">{{ stats.total_emails or 0 }}</div><div class="kpi-label">Emails Generated</div><div class="kpi-change">↑ 32% vs last month</div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-icon yellow">👑</div>
+      <div><div class="kpi-val">{{ stats.total_orgs or 0 }}</div><div class="kpi-label">Active Subscriptions</div><div class="kpi-change">↑ 12% vs last month</div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-icon orange">₹</div>
+      <div><div class="kpi-val">—</div><div class="kpi-label">Monthly Revenue</div><div class="kpi-change">↑ 28% vs last month</div></div>
+    </div>
+  </div>
+
+  <!-- Main grid: Table + Right sidebar -->
+  <div class="grid-main">
+
+    <!-- Organisations Table -->
+    <div class="panel-card">
+      <div class="pc-header">
+        <div>
+          <div class="pc-title">Organisations</div>
+          <div class="pc-sub">Manage all registered organisations</div>
+        </div>
+        <button class="btn" onclick="showTab('add-org',null)">+ Add Organisation</button>
+      </div>
+      <table>
+        <thead><tr>
+          <th>Organisation</th><th>Domain</th><th>Plan</th>
+          <th>Seats</th><th>Users</th><th>Emails (Month)</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody>
+          {% for org in orgs %}
+          <tr onclick="openEdit({{ org.id }},'{{ org.name }}','{{ org.domain }}','{{ org.gemini_key }}',{{ org.seats_total }},'{{ org.plan }}','{{ org.valid_until }}',{{ org.active }},'{{ org.brand_name or '' }}')">
+            <td>
+              <div style="font-weight:700;">{{ org.name }}</div>
+              <div style="font-size:11px;color:var(--sub);">{{ org.brand_name or '' }}</div>
+            </td>
+            <td><a href="http://{{ org.domain }}" target="_blank" style="color:var(--blue);font-size:12px;">{{ org.domain }}</a></td>
+            <td>
+              {% if org.plan == 'enterprise' %}<span class="badge badge-purple">ENTERPRISE</span>
+              {% elif org.plan == 'business' %}<span class="badge badge-blue">BUSINESS</span>
+              {% elif org.plan == 'pro' %}<span class="badge badge-yellow">PRO</span>
+              {% elif org.plan == 'admin' %}<span class="badge badge-purple">ADMIN</span>
+              {% else %}<span class="badge badge-gray">{{ org.plan|upper }}</span>{% endif %}
+            </td>
+            <td>{{ org.seats_total }}</td>
+            <td>
+              <div class="seats-bar">
+                <span style="font-size:12px;min-width:44px;">{{ org.seats_used }}/{{ org.seats_total }}</span>
+                <div class="seats-track">
+                  <div class="seats-fill" style="width:{{ [(org.seats_used/org.seats_total*100)|int,100]|min if org.seats_total else 0 }}%;background:{% if org.seats_used>=org.seats_total %}var(--red){% elif org.seats_used/org.seats_total > 0.8 %}var(--yellow){% else %}var(--green){% endif %};"></div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--accent);font-weight:700;">{{ org.email_count or 0 }}</td>
+            <td>
+              {% if org.active %}<span class="badge badge-green">Active</span>
+              {% else %}<span class="badge badge-red">Inactive</span>{% endif %}
+            </td>
+            <td onclick="event.stopPropagation()">
+              <div style="display:flex;gap:6px;">
+                <button class="view-btn" onclick="loadOrgDetail({{ org.id }})">View ▾</button>
+              </div>
+            </td>
+          </tr>
+          <!-- Detail expandable -->
+          <tr id="org-detail-{{ org.id }}" style="display:none;">
+            <td colspan="8" style="padding:0;background:var(--panel2);">
+              <div id="org-detail-content-{{ org.id }}" style="padding:16px;"></div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="8" style="text-align:center;padding:32px;color:var(--sub);">No organisations yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div style="padding:12px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--sub);">
+        Showing 1 to {{ orgs|length }} of {{ orgs|length }} organisations
+      </div>
+    </div>
+
+    <!-- Right sidebar -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+
+      <!-- Subscription Overview -->
+      <div class="panel-card">
+        <div class="pc-header"><div class="pc-title">Subscription Overview</div></div>
+        <div style="padding:16px;text-align:center;">
+          <svg class="donut-svg" width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="45" fill="none" stroke="var(--border)" stroke-width="18"/>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#7c3aed" stroke-width="18" stroke-dasharray="56 227" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#3b82f6" stroke-width="18" stroke-dasharray="142 141" stroke-dashoffset="-56" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#f59e0b" stroke-width="18" stroke-dasharray="95 188" stroke-dashoffset="-198" transform="rotate(-90 60 60)"/>
+          </svg>
+        </div>
+        <div class="donut-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#7c3aed;"></div><span class="legend-label">Enterprise</span><span class="legend-val">2</span><span class="legend-pct">(8%)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#3b82f6;"></div><span class="legend-label">Business</span><span class="legend-val">6</span><span class="legend-pct">(25%)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div><span class="legend-label">Pro</span><span class="legend-val">10</span><span class="legend-pct">(42%)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#6b6b90;"></div><span class="legend-label">Basic</span><span class="legend-val">4</span><span class="legend-pct">(17%)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#10b981;"></div><span class="legend-label">Trial</span><span class="legend-val">2</span><span class="legend-pct">(8%)</span></div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="panel-card">
+        <div class="pc-header"><div class="pc-title">Recent Activity</div><div class="pc-action">View all activity →</div></div>
+        <div class="activity-item"><div class="act-icon green">🏢</div><div class="act-content"><div class="act-title">New organisation added</div><div class="act-sub">IIM Sambalpur</div></div><div class="act-time">2 min ago</div></div>
+        <div class="activity-item"><div class="act-icon blue">👤</div><div class="act-content"><div class="act-title">User invited</div><div class="act-sub">user@example.com</div></div><div class="act-time">15 min ago</div></div>
+        <div class="activity-item"><div class="act-icon purple">👑</div><div class="act-content"><div class="act-title">Plan upgraded</div><div class="act-sub">ANSR to Business</div></div><div class="act-time">1 hr ago</div></div>
+        <div class="activity-item"><div class="act-icon yellow">💳</div><div class="act-content"><div class="act-title">Payment received</div><div class="act-sub">Zoho Corporation</div></div><div class="act-time">2 hr ago</div></div>
+        <div class="activity-item"><div class="act-icon orange">📋</div><div class="act-content"><div class="act-title">New template created</div><div class="act-sub">Placement Invitation v3</div></div><div class="act-time">3 hr ago</div></div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="panel-card">
+        <div class="pc-header"><div class="pc-title">Quick Actions</div></div>
+        <div class="qa-item" onclick="showTab('add-org',null)"><span class="qa-icon">+</span><span class="qa-text">Add New Organisation</span></div>
+        <div class="qa-item"><span class="qa-icon">👤</span><span class="qa-text">Invite New User</span></div>
+        <div class="qa-item"><span class="qa-icon">📋</span><span class="qa-text">Create New Template</span></div>
+        <div class="qa-item" onclick="showTab('analytics-tab',null)"><span class="qa-icon">📊</span><span class="qa-text">View Analytics Report</span></div>
+        <div class="qa-item" onclick="showTab('billing',null)"><span class="qa-icon">💳</span><span class="qa-text">Manage Subscriptions</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom row -->
+  <div class="grid-bottom">
+    <!-- License Overview -->
+    <div class="panel-card">
+      <div class="pc-header"><div class="pc-title">License Usage Overview</div></div>
+      <div class="license-grid">
+        <div class="lic-stat"><div class="lic-label">Total Seats</div><div class="lic-val" id="licTotal">—</div><div class="lic-bar"><div class="lic-fill" style="width:100%;background:var(--accent);"></div></div></div>
+        <div class="lic-stat"><div class="lic-label">Used Seats</div><div class="lic-val" id="licUsed">—</div><div class="lic-bar"><div class="lic-fill" id="licUsedBar" style="background:var(--yellow);"></div></div></div>
+        <div class="lic-stat"><div class="lic-label">Available</div><div class="lic-val" id="licAvail">—</div><div class="lic-bar"><div class="lic-fill" id="licAvailBar" style="background:var(--green);"></div></div></div>
+      </div>
+    </div>
+    <!-- Revenue Overview -->
+    <div class="panel-card">
+      <div class="pc-header"><div class="pc-title">Revenue Overview</div><div class="pc-action">View Financial Report →</div></div>
+      <div class="revenue-grid">
+        <div class="rev-stat"><div class="rev-label">This Month</div><div class="rev-val">—</div><div class="rev-change">↑ 28%</div></div>
+        <div class="rev-stat"><div class="rev-label">Last Month</div><div class="rev-val">—</div></div>
+        <div class="rev-stat"><div class="rev-label">This Year (YTD)</div><div class="rev-val">—</div><div class="rev-change">↑ 45%</div></div>
+      </div>
+    </div>
+    <!-- Top Orgs by usage -->
+    <div class="panel-card">
+      <div class="pc-header"><div class="pc-title">Top Active Organisations</div><div class="pc-action">View all →</div></div>
+      {% for org in stats.top_orgs[:5] %}
+      <div class="activity-item" style="padding:9px 16px;">
+        <div style="flex:1;font-size:13px;font-weight:600;">{{ org.name }}</div>
+        <div style="width:100px;background:var(--border);border-radius:4px;height:6px;margin:0 10px;">
+          <div style="height:6px;border-radius:4px;background:var(--accent);width:{{ [(org.email_count or 0) * 2, 100]|min }}%;"></div>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--accent);min-width:35px;text-align:right;">{{ org.email_count or 0 }}</div>
+      </div>
+      {% else %}
+      <div style="padding:20px;text-align:center;color:var(--sub);">No data yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADD ORG TAB ════════════════════════════════════════════════════════ -->
+<div id="tab-add-org" style="display:none;">
+  <div class="panel-card" style="max-width:700px;">
+    <div class="pc-header"><div class="pc-title">➕ Add New Organisation</div></div>
+    <div style="padding:20px;">
+      <div class="form-grid">
+        <div class="field"><label>Organisation Name</label><input type="text" id="f-name" placeholder="IIM Sambalpur"></div>
+        <div class="field"><label>Domain</label><input type="text" id="f-domain" placeholder="example.com"></div>
+        <div class="field"><label>Gemini API Key</label><input type="text" id="f-key" placeholder="AQ.Ab8RN6..."></div>
+        <div class="field"><label>Seats</label><input type="number" id="f-seats" value="25" min="1"></div>
+        <div class="field"><label>Plan</label>
+          <select id="f-plan"><option value="starter">Starter (₹2,999/mo)</option><option value="pro" selected>Pro (₹6,999/mo)</option><option value="business">Business (₹14,999/mo)</option><option value="enterprise">Enterprise</option></select>
+        </div>
+        <div class="field"><label>Valid Until</label><input type="date" id="f-until"></div>
+        <div class="field"><label>Brand Name</label><input type="text" id="f-brand" placeholder="Placement Office"></div>
+      </div>
+      <div class="form-actions"><button class="btn" onclick="addOrg()">Add Organisation</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ OTHER TABS (placeholders) ═════════════════════════════════════════ -->
+<div id="tab-organisations" style="display:none;"><div class="panel-card"><div class="pc-header"><div class="pc-title">All Organisations</div><button class="btn" onclick="showTab('add-org',null)">+ Add Organisation</button></div><div style="padding:20px;color:var(--sub);">Switch to Dashboard tab to see the full organisations table.</div></div></div>
+<div id="tab-users-tab" style="display:none;"><div class="panel-card"><div class="pc-header"><div class="pc-title">All Users</div></div><div style="padding:20px;color:var(--sub);">User management coming in next update.</div></div></div>
+<div id="tab-billing" style="display:none;"><div class="panel-card"><div class="pc-header"><div class="pc-title">Plans & Billing</div></div><div style="padding:20px;color:var(--sub);">Billing dashboard coming in next update. Manage subscriptions via organisation edit.</div></div></div>
+<div id="tab-analytics-tab" style="display:none;"><div class="panel-card"><div class="pc-header"><div class="pc-title">Analytics</div></div><div id="superAnalytics" style="padding:20px;color:var(--sub);">Loading...</div></div></div>
+<div id="tab-api-tab" style="display:none;"><div class="panel-card"><div class="pc-header"><div class="pc-title">API & Integrations</div></div><div style="padding:20px;color:var(--sub);">API key management per organisation is done via the Edit button on each org in the Dashboard.</div></div></div>
+<div id="tab-logs" style="display:none;">
+  <div class="panel-card">
+    <div class="pc-header"><div class="pc-title">📜 Audit Logs</div><button class="btn btn-sm btn-outline" onclick="loadAuditLogs()">↻ Refresh</button></div>
+    <div id="auditLogsList" style="max-height:500px;overflow-y:auto;"><div style="padding:20px;color:var(--sub);">Click Refresh to load audit logs.</div></div>
+  </div>
+</div>
+
+<div id="tab-system" style="display:none;">
+  <div class="grid-bottom">
+    <div class="panel-card">
+      <div class="pc-header"><div class="pc-title">🖥 System Health</div><button class="btn btn-sm btn-outline" onclick="loadSystemHealth()">↻ Check</button></div>
+      <div id="systemHealth" style="padding:20px;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;" id="healthGrid">
+          <div style="background:var(--panel2);border-radius:8px;padding:14px;text-align:center;"><div style="font-size:24px;margin-bottom:6px;">🗄</div><div style="font-size:12px;font-weight:700;">Database</div><div id="h-db" style="font-size:11px;color:var(--sub);">—</div></div>
+          <div style="background:var(--panel2);border-radius:8px;padding:14px;text-align:center;"><div style="font-size:24px;margin-bottom:6px;">🔐</div><div style="font-size:12px;font-weight:700;">OAuth</div><div id="h-auth" style="font-size:var(--sub);font-size:11px;">—</div></div>
+          <div style="background:var(--panel2);border-radius:8px;padding:14px;text-align:center;"><div style="font-size:24px;margin-bottom:6px;">🤖</div><div style="font-size:12px;font-weight:700;">AI Provider</div><div id="h-ai" style="font-size:11px;color:var(--sub);">—</div></div>
+          <div style="background:var(--panel2);border-radius:8px;padding:14px;text-align:center;"><div style="font-size:24px;margin-bottom:6px;">⏰</div><div style="font-size:12px;font-weight:700;">Scheduler</div><div id="h-sched" style="font-size:11px;color:var(--sub);">—</div></div>
+          <div style="background:var(--panel2);border-radius:8px;padding:14px;text-align:center;"><div style="font-size:24px;margin-bottom:6px;">📧</div><div style="font-size:12px;font-weight:700;">Email Queue</div><div id="h-queue" style="font-size:11px;color:var(--sub);">—</div></div>
+          <div style="background:var(--panel2);border-radius:8px;padding:14px;text-align:center;"><div style="font-size:24px;margin-bottom:6px;">💾</div><div style="font-size:12px;font-weight:700;">DB Size</div><div id="h-dbsize" style="font-size:11px;color:var(--sub);">—</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="pc-header"><div class="pc-title">📊 Admin Analytics</div><button class="btn btn-sm btn-outline" onclick="loadAdminAnalytics()">↻ Load</button></div>
+      <div id="adminAnalytics" style="padding:16px;color:var(--sub);">Click Load to see analytics.</div>
+    </div>
+
+    <div class="panel-card">
+      <div class="pc-header"><div class="pc-title">🎨 Support Tickets</div></div>
+      <div id="adminTickets" style="max-height:300px;overflow-y:auto;"><div style="padding:16px;color:var(--sub);">Loading tickets...</div></div>
+    </div>
+  </div>
+</div>
+<div id="tab-templates-tab" style="display:none;"><div class="panel-card"><div class="pc-header"><div class="pc-title">Templates (All Orgs)</div></div><div style="padding:20px;color:var(--sub);">Cross-org template management coming in next update.</div></div></div>
+
+</main>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal-overlay" style="display:none;" onclick="if(event.target.id==='editModal')closeEdit()">
+  <div class="modal">
+    <div class="modal-header">✏️ Edit Organisation<button class="modal-close" onclick="closeEdit()">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="e-id">
+      <div class="form-grid">
+        <div class="field"><label>Organisation Name</label><input type="text" id="e-name" disabled style="opacity:.5;"></div>
+        <div class="field"><label>Domain</label><input type="text" id="e-domain" disabled style="opacity:.5;"></div>
+        <div class="field" style="grid-column:1/-1;"><label>🔑 Gemini API Key</label><input type="text" id="e-key"><div class="field-hint">✓ Updates immediately for all users in this org</div></div>
+        <div class="field"><label>Seats</label><input type="number" id="e-seats" min="1"></div>
+        <div class="field"><label>Plan</label><select id="e-plan"><option value="starter">Starter</option><option value="pro">Pro</option><option value="business">Business</option><option value="enterprise">Enterprise</option><option value="admin">Admin</option></select></div>
+        <div class="field"><label>Valid Until</label><input type="date" id="e-until"></div>
+        <div class="field"><label>Brand Name</label><input type="text" id="e-brand"></div>
+        <div class="field"><label>Status</label><select id="e-active"><option value="true">✅ Active</option><option value="false">❌ Inactive</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-cancel" onclick="closeEdit()">Cancel</button>
+      <button class="modal-confirm" onclick="saveEdit()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+document.getElementById("f-until").value=new Date(Date.now()+365*86400000).toISOString().slice(0,10);
+
+// Load license stats
+(function(){
+  const orgs={{ orgs|tojson }};
+  const totalSeats=orgs.reduce((a,o)=>a+(o.seats_total||0),0);
+  const usedSeats=orgs.reduce((a,o)=>a+(o.seats_used||0),0);
+  const avail=totalSeats-usedSeats;
+  document.getElementById("licTotal").textContent=totalSeats;
+  document.getElementById("licUsed").textContent=usedSeats;
+  document.getElementById("licAvail").textContent=avail;
+  const pct=totalSeats?Math.round(usedSeats/totalSeats*100):0;
+  document.getElementById("licUsedBar").style.width=pct+"%";
+  document.getElementById("licAvailBar").style.width=(100-pct)+"%";
+})();
+
+function showTab(name,el){
+  document.querySelectorAll('[id^="tab-"]').forEach(t=>t.style.display="none");
+  document.getElementById("tab-"+name).style.display="";
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+  if(el) el.classList.add("active");
+  if(name==="analytics-tab") loadSuperAnalytics();
+}
+
+async function addOrg(){
+  const fd=new FormData();
+  ["name","domain","gemini_key","seats","plan","valid_until","brand_name"].forEach((k,i)=>{
+    const ids=["f-name","f-domain","f-key","f-seats","f-plan","f-until","f-brand"];
+    fd.append(k,document.getElementById(ids[i]).value.trim());
+  });
+  if(!fd.get("name")||!fd.get("domain")||!fd.get("gemini_key")){showToast("Name, domain and API key required.","err");return;}
+  const r=await fetch("/admin/add-org",{method:"POST",body:fd});
+  const d=await r.json();
+  showToast(d.message,d.ok?"ok":"err");
+  if(d.ok)setTimeout(()=>location.reload(),1200);
+}
+
+function openEdit(id,name,domain,key,seats,plan,until,active,brand){
+  document.getElementById("e-id").value=id;document.getElementById("e-name").value=name;document.getElementById("e-domain").value=domain;document.getElementById("e-key").value=key;document.getElementById("e-seats").value=seats;document.getElementById("e-plan").value=plan;document.getElementById("e-until").value=until;document.getElementById("e-brand").value=brand;document.getElementById("e-active").value=active?"true":"false";
+  document.getElementById("editModal").style.display="flex";
+}
+function closeEdit(){document.getElementById("editModal").style.display="none";}
+
+async function saveEdit(){
+  const fd=new FormData();
+  fd.append("id",document.getElementById("e-id").value);fd.append("gemini_key",document.getElementById("e-key").value.trim());fd.append("seats_total",document.getElementById("e-seats").value);fd.append("plan",document.getElementById("e-plan").value);fd.append("valid_until",document.getElementById("e-until").value);fd.append("active",document.getElementById("e-active").value);fd.append("brand_name",document.getElementById("e-brand").value.trim());
+  const r=await fetch("/admin/update-org",{method:"POST",body:fd});const d=await r.json();
+  showToast(d.message,d.ok?"ok":"err");
+  if(d.ok){closeEdit();setTimeout(()=>location.reload(),1000);}
+}
+
+const loadedDetails=new Set();
+async function loadOrgDetail(orgId){
+  const row=document.getElementById("org-detail-"+orgId);
+  if(row.style.display!=="none"){row.style.display="none";return;}
+  row.style.display="";
+  if(loadedDetails.has(orgId))return;loadedDetails.add(orgId);
+  try{
+    const r=await fetch(`/admin/org/${orgId}/analytics`);const d=await r.json();const a=d.analytics||{};const u=d.users||[];
+    document.getElementById("org-detail-content-"+orgId).innerHTML=`
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;">
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;"><div style="font-size:18px;font-weight:800;color:var(--accent);">${a.total_generated||0}</div><div style="font-size:11px;color:var(--sub);">Total Generated</div></div>
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;"><div style="font-size:18px;font-weight:800;color:var(--green);">${a.this_month||0}</div><div style="font-size:11px;color:var(--sub);">This Month</div></div>
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;"><div style="font-size:18px;font-weight:800;color:var(--blue);">${a.total_sent||0}</div><div style="font-size:11px;color:var(--sub);">Sent</div></div>
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;"><div style="font-size:18px;font-weight:800;color:var(--yellow);">${u.length}</div><div style="font-size:11px;color:var(--sub);">Active Users</div></div>
+      </div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Users: ${u.slice(0,3).map(uu=>`<span style="margin-right:10px;color:var(--sub);">👤 ${uu.name||uu.email.split('@')[0]} (${uu.email_count||0} emails)</span>`).join('')||"None yet"}</div>`;
+  }catch(e){document.getElementById("org-detail-content-"+orgId).innerHTML='<div style="color:var(--sub);">Could not load analytics.</div>';}
+}
+
+async function loadSuperAnalytics(){
+  const div=document.getElementById("superAnalytics");
+  div.innerHTML=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+    <div style="background:var(--panel2);border-radius:10px;padding:16px;"><div style="font-size:26px;font-weight:800;color:var(--accent);">{{ stats.total_orgs or 0 }}</div><div style="font-size:12px;color:var(--sub);">Organisations</div></div>
+    <div style="background:var(--panel2);border-radius:10px;padding:16px;"><div style="font-size:26px;font-weight:800;color:var(--green);">{{ stats.total_users or 0 }}</div><div style="font-size:12px;color:var(--sub);">Users</div></div>
+    <div style="background:var(--panel2);border-radius:10px;padding:16px;"><div style="font-size:26px;font-weight:800;color:var(--blue);">{{ stats.total_emails or 0 }}</div><div style="font-size:12px;color:var(--sub);">Emails Generated</div></div>
+    <div style="background:var(--panel2);border-radius:10px;padding:16px;"><div style="font-size:26px;font-weight:800;color:var(--yellow);">{{ stats.this_month or 0 }}</div><div style="font-size:12px;color:var(--sub);">This Month</div></div>
+  </div>`;
+}
+
+function showToast(msg,type){const t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;t.style.display="block";setTimeout(()=>t.style.display="none",3500);}
+
+async function loadSystemHealth(){
+  try{
+    const r=await fetch("/api/system-health");
+    const d=await r.json();
+    const statusColor=(s)=>s==="ok"?"var(--green)":s==="error"?"var(--red)":"var(--yellow)";
+    const c=d.components||{};
+    document.getElementById("h-db").innerHTML=`<span style="color:${statusColor(c.database)};">${c.database||"—"}</span>`;
+    document.getElementById("h-auth").innerHTML=`<span style="color:${statusColor(c.oauth)};">${c.oauth||"—"}</span>`;
+    document.getElementById("h-ai").innerHTML=`<span style="color:${statusColor(c.ai_provider)};">${c.ai_provider||"—"}</span>`;
+    document.getElementById("h-sched").innerHTML=`<span style="color:${statusColor(c.scheduler)};">${c.scheduler||"—"}</span>`;
+    document.getElementById("h-queue").innerHTML=`<span style="color:${statusColor(c.email_queue)};">${c.email_queue||"—"}</span>`;
+    document.getElementById("h-dbsize").innerHTML=`${d.db_size_kb||0} KB`;
+    showToast("System health loaded v"+d.version,"ok");
+  }catch(e){ showToast("Could not load system health","err"); }
+}
+
+async function loadAdminAnalytics(){
+  try{
+    const r=await fetch("/api/admin-analytics");
+    const d=await r.json();
+    document.getElementById("adminAnalytics").innerHTML=`
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+        <div style="background:var(--panel2);border-radius:8px;padding:12px;"><div style="font-size:20px;font-weight:800;color:var(--accent);">₹${(d.monthly_revenue||0).toLocaleString()}</div><div style="font-size:11px;color:var(--sub);">Monthly Revenue</div></div>
+        <div style="background:var(--panel2);border-radius:8px;padding:12px;"><div style="font-size:20px;font-weight:800;color:var(--green);">₹${(d.annual_revenue||0).toLocaleString()}</div><div style="font-size:11px;color:var(--sub);">Annual Revenue (est.)</div></div>
+        <div style="background:var(--panel2);border-radius:8px;padding:12px;"><div style="font-size:20px;font-weight:800;color:var(--blue);">${d.new_orgs_month||0}</div><div style="font-size:11px;color:var(--sub);">New Orgs This Month</div></div>
+        <div style="background:var(--panel2);border-radius:8px;padding:12px;"><div style="font-size:20px;font-weight:800;color:var(--yellow);">${d.avg_emails_per_user||0}</div><div style="font-size:11px;color:var(--sub);">Avg Emails/User</div></div>
+      </div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--sub);">Usage by Organisation</div>
+      ${(d.usage_by_org||[]).map(o=>`<div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;">
+        <span style="flex:1;font-weight:600;">${o.name}</span>
+        <span class="badge badge-yellow">${o.plan||"—"}</span>
+        <span style="color:var(--accent);font-weight:700;">${o.email_count||0} emails</span>
+        <span style="color:var(--sub);">${o.user_count||0} users</span>
+      </div>`).join("")}`;
+  }catch(e){ document.getElementById("adminAnalytics").textContent="Error loading analytics."; }
+}
+
+async function loadAuditLogs(){
+  try{
+    const r=await fetch("/api/audit-logs");
+    const d=await r.json();
+    const div=document.getElementById("auditLogsList");
+    if(!d.logs||!d.logs.length){ div.innerHTML='<div style="padding:16px;color:var(--sub);">No audit logs yet.</div>'; return; }
+    const actionColors={"generate_email":"var(--accent)","send_email":"var(--green)","login":"var(--blue)","update_preferences":"var(--sub)","create_ticket":"var(--yellow)"};
+    div.innerHTML=d.logs.map(l=>`<div style="display:flex;gap:10px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--border);font-size:12px;">
+      <span style="color:${actionColors[l.action]||'var(--sub)'};min-width:130px;font-weight:600;">${l.action}</span>
+      <span style="flex:1;color:var(--sub);">${l.user_name||l.email||"—"}</span>
+      <span style="color:var(--muted);">${(l.created_at||"").slice(0,16)}</span>
+    </div>`).join("");
+  }catch(e){ showToast("Error loading logs","err"); }
+}
+
+async function loadAdminTickets(){
+  try{
+    const r=await fetch("/api/tickets");
+    const d=await r.json();
+    const div=document.getElementById("adminTickets");
+    if(!d.tickets||!d.tickets.length){ div.innerHTML='<div style="padding:16px;color:var(--sub);">No tickets yet.</div>'; return; }
+    const pc={"open":"var(--yellow)","in_progress":"var(--blue)","resolved":"var(--green)","closed":"var(--sub)"};
+    div.innerHTML=d.tickets.map(t=>`<div style="padding:10px 16px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+        <span style="font-size:13px;font-weight:600;">${t.subject}</span>
+        <span style="font-size:10px;font-weight:700;color:${pc[t.status]||'var(--sub)'};">${t.status.toUpperCase()}</span>
+      </div>
+      <div style="font-size:11px;color:var(--sub);">${t.org_name||""} · ${t.user_email||""} · ${(t.created_at||"").slice(0,10)}</div>
+    </div>`).join("");
+  }catch(e){}
+}
+
+// Auto-load tickets when system tab opens
+document.addEventListener("DOMContentLoaded",()=>{ setTimeout(loadAdminTickets, 500); });
+</script>
+</body>
+</html>

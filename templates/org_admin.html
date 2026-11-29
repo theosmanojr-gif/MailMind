@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<title>{{ org.brand_name or org.name }} — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07071a;--panel:#0f0f2a;--border:#1e1e40;--accent:#7c3aed;--text:#f0f0ff;--sub:#8888aa;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--blue:#3b82f6;}
+[data-theme="light"]{--bg:#f0eff8;--panel:#fff;--border:#e2e0f0;--text:#1a1a2e;--sub:#9090b0;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh;}
+.sidebar{background:var(--panel);border-right:1px solid var(--border);padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.brand-icon{font-size:22px;}
+.brand-name{font-size:15px;font-weight:800;}
+.brand-sub{font-size:10px;color:var(--sub);}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:var(--sub);cursor:pointer;font-size:13px;font-weight:500;margin-bottom:2px;transition:all .15s;}
+.nav-item:hover{background:rgba(124,58,237,.08);color:var(--text);}
+.nav-item.active{background:rgba(124,58,237,.12);color:var(--accent);font-weight:700;}
+.nav-icon{width:18px;text-align:center;}
+.main{padding:28px 32px;overflow-y:auto;}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+.page-title{font-size:22px;font-weight:800;}
+.page-sub{color:var(--sub);font-size:13px;margin-top:3px;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:28px;}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.stat-val{font-size:26px;font-weight:800;margin-bottom:3px;}
+.stat-label{font-size:11px;color:var(--sub);font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+.stat.purple .stat-val{color:var(--accent);}
+.stat.green .stat-val{color:var(--green);}
+.stat.blue .stat-val{color:var(--blue);}
+.stat.yellow .stat-val{color:var(--yellow);}
+.stat.red .stat-val{color:var(--red);}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:4px;}
+.tab{padding:8px 18px;border-radius:7px;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;transition:all .15s;border:none;background:none;}
+.tab.active{background:var(--accent);color:white;}
+
+/* PANELS */
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:20px;}
+.panel-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);font-weight:700;font-size:14px;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:rgba(255,255,255,.03);padding:10px 15px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);border-bottom:1px solid var(--border);}
+td{padding:12px 15px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.02);}
+.badge{border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;display:inline-block;}
+.badge-green{background:rgba(16,185,129,.15);color:var(--green);}
+.badge-red{background:rgba(239,68,68,.15);color:var(--red);}
+.badge-blue{background:rgba(59,130,246,.15);color:var(--blue);}
+.badge-yellow{background:rgba(245,158,11,.15);color:var(--yellow);}
+.badge-purple{background:rgba(124,58,237,.15);color:var(--accent);}
+
+/* BUTTONS */
+.btn{background:var(--accent);color:white;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn:hover{background:#6d28d9;}
+.btn-sm{padding:5px 11px;font-size:12px;}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--sub);}
+.btn-outline:hover{border-color:var(--accent);color:var(--text);}
+.btn-red{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.3);}
+.btn-red:hover{background:rgba(239,68,68,.2);}
+
+/* FORMS */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px;}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;}
+.field input,.field select,.field textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-size:13px;outline:none;font-family:inherit;transition:border-color .2s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);}
+.field textarea{min-height:80px;resize:vertical;}
+
+/* KB ITEMS */
+.kb-item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.kb-title{font-weight:700;font-size:13px;margin-bottom:4px;}
+.kb-preview{font-size:12px;color:var(--sub);line-height:1.5;}
+
+/* TEMPLATE CARDS */
+.template-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:16px;}
+.tpl-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.tpl-name{font-weight:700;font-size:13.5px;margin-bottom:4px;}
+.tpl-cat{font-size:11px;margin-bottom:8px;}
+.tpl-desc{font-size:12px;color:var(--sub);margin-bottom:12px;}
+.tpl-actions{display:flex;gap:8px;align-items:center;}
+.tpl-uses{font-size:11px;color:var(--sub);margin-left:auto;}
+
+/* ANALYTICS */
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.chart-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.chart-title{font-size:13px;font-weight:700;margin-bottom:14px;color:var(--sub);}
+.bar-item{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.bar-label{font-size:12px;width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bar-track{flex:1;background:rgba(255,255,255,.06);border-radius:4px;height:8px;}
+.bar-fill{background:var(--accent);border-radius:4px;height:8px;transition:width .5s;}
+.bar-val{font-size:11px;color:var(--sub);min-width:30px;text-align:right;}
+
+/* INVITE */
+.invite-result{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:12px;margin-top:12px;display:none;font-size:13px;}
+.invite-link{word-break:break-all;font-family:monospace;font-size:12px;color:var(--green);margin-top:6px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:200;display:none;box-shadow:0 4px 24px rgba(0,0,0,.4);}
+.toast.ok{background:rgba(16,185,129,.15);border:1px solid var(--green);color:var(--green);}
+.toast.err{background:rgba(239,68,68,.15);border:1px solid var(--red);color:var(--red);}
+
+/* SECTION VISIBILITY */
+.section{display:none;}
+.section.active{display:block;}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand">
+    <img src="/static/mailmind_logo.png" style="height:28px;width:28px;object-fit:contain;border-radius:6px;">
+    <div>
+      <div class="brand-name">{{ org.brand_name or org.name }}</div>
+      <div class="brand-sub">Admin Panel</div>
+    </div>
+  </div>
+
+  <div onclick="showTab('overview')"  class="nav-item active" id="nav-overview"><span class="nav-icon">⊞</span> Overview</div>
+  <div onclick="showTab('users')"     class="nav-item" id="nav-users"><span class="nav-icon">👥</span> Users</div>
+  <div onclick="showTab('templates')" class="nav-item" id="nav-templates"><span class="nav-icon">📋</span> Templates</div>
+  <div onclick="showTab('knowledge')" class="nav-item" id="nav-knowledge"><span class="nav-icon">📚</span> Knowledge Base</div>
+  <div onclick="showTab('analytics')" class="nav-item" id="nav-analytics"><span class="nav-icon">📊</span> Analytics</div>
+  <div onclick="showTab('settings')"  class="nav-item" id="nav-settings"><span class="nav-icon">⚙</span> Settings</div>
+
+  <div style="margin-top:auto;padding-top:20px;border-top:1px solid var(--border);margin-top:20px;">
+    <a href="/app" class="nav-item">← Back to App</a>
+    {% if is_super %}<a href="/admin" class="nav-item" style="color:var(--accent);">🔑 Super Admin</a>{% endif %}
+    <a href="/logout" class="nav-item">Logout</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <header>
+    <div>
+      <div class="page-title">{{ org.brand_name or org.name }}</div>
+      <div class="page-sub">@{{ org.domain }} · {{ org.plan|upper }} plan · {{ org.seats_used }}/{{ org.seats_total }} seats used</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="badge {% if org.active %}badge-green{% else %}badge-red{% endif %}">
+        {% if org.active %}Active{% else %}Inactive{% endif %}
+      </span>
+      <span class="badge badge-blue">Valid until {{ org.valid_until }}</span>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat purple"><div class="stat-val">{{ analytics.total_generated or 0 }}</div><div class="stat-label">Emails Generated</div></div>
+    <div class="stat green"> <div class="stat-val">{{ analytics.this_month or 0 }}</div><div class="stat-label">This Month</div></div>
+    <div class="stat blue">  <div class="stat-val">{{ analytics.total_sent or 0 }}</div><div class="stat-label">Emails Sent</div></div>
+    <div class="stat yellow"><div class="stat-val">{{ org.seats_used }}/{{ org.seats_total }}</div><div class="stat-label">Active Seats</div></div>
+    <div class="stat red">   <div class="stat-val">{{ analytics.total_scheduled or 0 }}</div><div class="stat-label">Scheduled</div></div>
+  </div>
+
+  <!-- ── OVERVIEW ── -->
+  <div class="section active" id="sec-overview">
+    <div class="chart-row">
+      <div class="chart-box">
+        <div class="chart-title">Top Users This Month</div>
+        {% for u in analytics.top_users %}
+        <div class="bar-item">
+          <div class="bar-label">{{ u.name or u.email.split('@')[0] }}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:{{ [u.count * 10, 100]|min }}%"></div></div>
+          <div class="bar-val">{{ u.count }}</div>
+        </div>
+        {% else %}<div style="color:var(--sub);font-size:13px;">No activity yet.</div>{% endfor %}
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Most Used Templates</div>
+        {% for t in analytics.top_templates %}
+        <div class="bar-item">
+          <div class="bar-label">{{ t.name }}</div>
+          <div class="bar-track"><div class="bar-fill" style="background:var(--green);width:{{ [t.use_count * 10, 100]|min }}%"></div></div>
+          <div class="bar-val">{{ t.use_count }}</div>
+        </div>
+        {% else %}<div style="color:var(--sub);font-size:13px;">No templates used yet.</div>{% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ── USERS ── -->
+  <div class="section" id="sec-users">
+    <!-- Invite form -->
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="panel-header">➕ Invite User</div>
+      <div style="padding:16px;">
+        <div class="form-grid">
+          <div class="field"><label>Email</label><input type="email" id="inv-email" placeholder="user@{{ org.domain }}"></div>
+          <div class="field"><label>Role</label>
+            <select id="inv-role"><option value="member">Member</option><option value="org_admin">Admin</option></select>
+          </div>
+        </div>
+        <button class="btn" onclick="inviteUser()">Generate Invite Link</button>
+        <div class="invite-result" id="invResult">
+          <div>✅ Invite link created. Share this with the user:</div>
+          <div class="invite-link" id="invLink"></div>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('invLink').textContent).then(()=>showToast('Copied!','ok'))" class="btn btn-sm" style="margin-top:8px;">Copy Link</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">👥 Team Members ({{ org_users|length }})</div>
+      <table>
+        <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Emails Sent</th><th>Last Active</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for u in org_users %}
+          <tr>
+            <td><strong>{{ u.name or '—' }}</strong></td>
+            <td style="font-size:12px;color:var(--sub);">{{ u.email }}</td>
+            <td>
+              <span class="badge {% if u.role == 'org_admin' %}badge-purple{% else %}badge-blue{% endif %}">
+                {{ u.role|replace('_',' ')|title }}
+              </span>
+            </td>
+            <td>{{ u.email_count or 0 }}</td>
+            <td style="font-size:12px;color:var(--sub);">{{ (u.last_active or u.last_login or '—')[:10] }}</td>
+            <td>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm btn-outline" onclick="toggleRole({{ u.id }}, '{{ u.role }}')">
+                  {{ 'Make Admin' if u.role == 'member' else 'Make Member' }}
+                </button>
+                <button class="btn btn-sm btn-red" onclick="removeUser({{ u.id }}, '{{ u.email }}')">Remove</button>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── TEMPLATES ── -->
+  <div class="section" id="sec-templates">
+    <!-- Add template form -->
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="panel-header">➕ Add Shared Template</div>
+      <div style="padding:16px;">
+        <div class="form-grid">
+          <div class="field"><label>Template Name</label><input type="text" id="tpl-name" placeholder="Recruiter Invitation"></div>
+          <div class="field"><label>Category</label>
+            <select id="tpl-cat">
+              <option value="recruiter">Recruiter Invite</option>
+              <option value="thankyou">Thank You</option>
+              <option value="followup">Follow Up</option>
+              <option value="invitation">Invitation</option>
+              <option value="meeting">Meeting Request</option>
+              <option value="general">General</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1/-1;"><label>Subject</label><input type="text" id="tpl-subject" placeholder="Invitation for Campus Placement Drive"></div>
+          <div class="field" style="grid-column:1/-1;"><label>Body</label><textarea id="tpl-body" rows="5" placeholder="Dear [Name],&#10;&#10;We are pleased to invite you..."></textarea></div>
+          <div class="field"><label>Description</label><input type="text" id="tpl-desc" placeholder="Official placement invite template"></div>
+        </div>
+        <button class="btn" onclick="addTemplate()">Save Template (Auto-Approved)</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">📋 Template Library ({{ templates_list|length }})</div>
+      <div class="template-list">
+        {% for t in templates_list %}
+        <div class="tpl-card">
+          <div class="tpl-name">{{ t.name }}</div>
+          <div class="tpl-cat">
+            <span class="badge badge-blue">{{ t.category }}</span>
+            {% if t.is_approved %}<span class="badge badge-green">Approved</span>{% else %}<span class="badge badge-yellow">Pending</span>{% endif %}
+          </div>
+          <div class="tpl-desc">{{ t.description or 'No description.' }}</div>
+          <div class="tpl-actions">
+            {% if not t.is_approved %}
+            <button class="btn btn-sm" onclick="approveTemplate({{ t.id }})">Approve</button>
+            {% endif %}
+            <button class="btn btn-sm btn-red" onclick="deleteTemplate({{ t.id }})">Delete</button>
+            <span class="tpl-uses">Used {{ t.use_count }}×</span>
+          </div>
+        </div>
+        {% else %}
+        <div style="padding:24px;color:var(--sub);font-size:13px;grid-column:1/-1;">No templates yet. Add your first shared template above.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ── KNOWLEDGE BASE ── -->
+  <div class="section" id="sec-knowledge">
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="panel-header">➕ Add Knowledge Base Entry</div>
+      <div style="padding:16px;">
+        <div class="form-grid">
+          <div class="field"><label>Title</label><input type="text" id="kb-title" placeholder="Placement Brochure 2026"></div>
+          <div class="field" style="grid-column:1/-1;"><label>Content</label>
+            <textarea id="kb-content" rows="6" placeholder="Paste your document content here. MailMind will use this as context when generating emails for your organisation..."></textarea>
+          </div>
+        </div>
+        <button class="btn" onclick="addKnowledge()">Add to Knowledge Base</button>
+      </div>
+    </div>
+
+    <div id="kbList">
+      {% for item in kb_items %}
+      <div class="kb-item" id="kb-{{ item.id }}">
+        <div style="flex:1;">
+          <div class="kb-title">📄 {{ item.title }}</div>
+          <div class="kb-preview">{{ item.content[:200] }}{% if item.content|length > 200 %}...{% endif %}</div>
+          <div style="font-size:11px;color:var(--sub);margin-top:6px;">Added {{ item.created_at[:10] }}</div>
+        </div>
+        <button class="btn btn-sm btn-red" onclick="deleteKnowledge({{ item.id }})">Delete</button>
+      </div>
+      {% else %}
+      <div style="padding:24px;color:var(--sub);font-size:13px;">No knowledge base entries yet. Add your placement brochure, batch profile, or company policies above.</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ── ANALYTICS ── -->
+  <div class="section" id="sec-analytics">
+    <div class="chart-row">
+      <div class="chart-box">
+        <div class="chart-title">Daily Activity (Last 7 Days)</div>
+        {% for d in analytics.daily_activity %}
+        <div class="bar-item">
+          <div class="bar-label">{{ d.day[5:] }}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:{{ [d.count * 5, 100]|min }}%"></div></div>
+          <div class="bar-val">{{ d.count }}</div>
+        </div>
+        {% else %}<div style="color:var(--sub);font-size:13px;">No activity data yet.</div>{% endfor %}
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Action Breakdown</div>
+        {% for label, val, color in [('Generated', analytics.total_generated, '#7c3aed'), ('Sent', analytics.total_sent, '#10b981'), ('Scheduled', analytics.total_scheduled, '#f59e0b')] %}
+        <div class="bar-item">
+          <div class="bar-label">{{ label }}</div>
+          <div class="bar-track"><div class="bar-fill" style="background:{{ color }};width:{{ [val * 2, 100]|min if val else 0 }}%"></div></div>
+          <div class="bar-val">{{ val or 0 }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header">Top Users</div>
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Emails Generated</th></tr></thead>
+        <tbody>
+          {% for u in analytics.top_users %}
+          <tr><td>{{ u.name or '—' }}</td><td style="font-size:12px;color:var(--sub);">{{ u.email }}</td><td>{{ u.count }}</td></tr>
+          {% else %}<tr><td colspan="3" style="text-align:center;color:var(--sub);padding:20px;">No data yet.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── SETTINGS ── -->
+  <div class="section" id="sec-settings">
+    <div class="panel">
+      <div class="panel-header">⚙ Organisation Settings</div>
+      <div style="padding:20px;">
+        <div class="form-grid">
+          <div class="field"><label>Organisation Name</label><input type="text" value="{{ org.name }}" disabled></div>
+          <div class="field"><label>Domain</label><input type="text" value="@{{ org.domain }}" disabled></div>
+          <div class="field"><label>Brand Name</label><input type="text" value="{{ org.brand_name }}" disabled></div>
+          <div class="field"><label>Plan</label><input type="text" value="{{ org.plan|upper }}" disabled></div>
+          <div class="field"><label>Valid Until</label><input type="text" value="{{ org.valid_until }}" disabled></div>
+          <div class="field"><label>Seats</label><input type="text" value="{{ org.seats_used }} / {{ org.seats_total }}" disabled></div>
+        </div>
+        <p style="font-size:13px;color:var(--sub);margin-top:12px;">To update plan, seats, or API key — contact MailMind support.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+function showTab(name){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+  document.getElementById("sec-"+name).classList.add("active");
+  document.getElementById("nav-"+name).classList.add("active");
+}
+
+async function inviteUser(){
+  const fd=new FormData();
+  fd.append("email",document.getElementById("inv-email").value);
+  fd.append("role",document.getElementById("inv-role").value);
+  const r=await fetch("/org-admin/invite",{method:"POST",body:fd});
+  const d=await r.json();
+  if(d.ok){
+    document.getElementById("invResult").style.display="block";
+    document.getElementById("invLink").textContent=d.link;
+  } else { showToast(d.message,"err"); }
+}
+
+async function toggleRole(uid, currentRole){
+  const newRole = currentRole==="member" ? "org_admin" : "member";
+  if(!confirm(`Change this user's role to ${newRole}?`)) return;
+  const fd=new FormData(); fd.append("user_id",uid); fd.append("role",newRole);
+  const r=await fetch("/org-admin/update-role",{method:"POST",body:fd});
+  const d=await r.json();
+  showToast(d.message, d.ok?"ok":"err");
+  if(d.ok) setTimeout(()=>location.reload(),1000);
+}
+
+async function removeUser(uid, email){
+  if(!confirm(`Remove ${email} from the organisation?`)) return;
+  const fd=new FormData(); fd.append("user_id",uid);
+  const r=await fetch("/org-admin/remove-user",{method:"POST",body:fd});
+  const d=await r.json();
+  showToast(d.message, d.ok?"ok":"err");
+  if(d.ok) setTimeout(()=>location.reload(),1000);
+}
+
+async function addTemplate(){
+  const fd=new FormData();
+  fd.append("name",document.getElementById("tpl-name").value);
+  fd.append("category",document.getElementById("tpl-cat").value);
+  fd.append("subject",document.getElementById("tpl-subject").value);
+  fd.append("body",document.getElementById("tpl-body").value);
+  fd.append("description",document.getElementById("tpl-desc").value);
+  const r=await fetch("/api/templates",{method:"POST",body:fd});
+  const d=await r.json();
+  showToast(d.message, d.ok?"ok":"err");
+  if(d.ok) setTimeout(()=>location.reload(),1200);
+}
+
+async function approveTemplate(tid){
+  const r=await fetch(`/api/templates/${tid}/approve`,{method:"POST"});
+  const d=await r.json();
+  showToast("Template approved!", d.ok?"ok":"err");
+  if(d.ok) setTimeout(()=>location.reload(),800);
+}
+
+async function deleteTemplate(tid){
+  if(!confirm("Delete this template?")) return;
+  const r=await fetch(`/api/templates/${tid}`,{method:"DELETE"});
+  const d=await r.json();
+  showToast("Template deleted.", d.ok?"ok":"err");
+  if(d.ok) setTimeout(()=>location.reload(),800);
+}
+
+async function addKnowledge(){
+  const fd=new FormData();
+  fd.append("title",document.getElementById("kb-title").value);
+  fd.append("content",document.getElementById("kb-content").value);
+  const r=await fetch("/api/knowledge",{method:"POST",body:fd});
+  const d=await r.json();
+  showToast(d.ok?"Added to knowledge base!":d.message, d.ok?"ok":"err");
+  if(d.ok) setTimeout(()=>location.reload(),1000);
+}
+
+async function deleteKnowledge(kid){
+  if(!confirm("Remove this knowledge base entry?")) return;
+  const r=await fetch(`/api/knowledge/${kid}`,{method:"DELETE"});
+  const d=await r.json();
+  if(d.ok){ document.getElementById("kb-"+kid).remove(); showToast("Deleted.","ok"); }
+}
+
+function showToast(msg,type){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.className="toast "+type; t.style.display="block";
+  setTimeout(()=>t.style.display="none",3000);
+}
+</script>
+</body>
+</html>
